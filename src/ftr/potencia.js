@@ -42,21 +42,26 @@ export function needsCombustible(admision) {
   return admision === 'Turbo';
 }
 
-export function needsDiametro(admision, combustible) {
-  return admision === 'Compresor' || (admision === 'Turbo' && combustible === 'Gasolina');
+export function needsDiametro(admision) {
+  return admision === 'Compresor' || admision === 'Turbo';
 }
 
 // El turbo/compresor aporta menos en motores pequeños (se atenúa por debajo de 2000 cc).
+// Un turbodiésel de serie no se prepara con el mismo margen que uno de competición
+// en gasolina: a igual diámetro de inductor, su incremento se reduce a una quinta
+// parte (sigue dependiendo del tamaño del turbo, ya no es un valor fijo).
+const FACTOR_DIESEL = 0.2;
+
 export function multiplicadorAdmision({ admision, combustible, cilindrada, diametro }) {
   if (admision === 'NA') return 1;
   const atenuacion = Math.min(1, (Number(cilindrada) || 0) / 2000);
-  if (admision === 'Turbo' && combustible === 'Diésel') return 1 + 0.2 * atenuacion;
   const d = Number(diametro) || 0;
   let incremento;
   if (d > 45) incremento = 1.1;
   else if (d > 38) incremento = 0.9;
   else if (d > 32) incremento = 0.7;
   else incremento = 0.5;
+  if (admision === 'Turbo' && combustible === 'Diésel') incremento *= FACTOR_DIESEL;
   return 1 + incremento * atenuacion;
 }
 
@@ -80,7 +85,7 @@ export function factorMotor(motorOriginal, admision) {
 export function estimarPotencia(ficha) {
   const cc = Number(ficha.cilindrada);
   if (!Number.isFinite(cc) || cc <= 0) return { error: 'Indica la cilindrada' };
-  if (needsDiametro(ficha.admision, ficha.combustible) && !(Number(ficha.diametro) > 0)) {
+  if (needsDiametro(ficha.admision) && !(Number(ficha.diametro) > 0)) {
     return { error: 'Indica el diámetro del inductor del turbo' };
   }
   const ajuste = getAjuste(ficha.fabricante, ficha.modelo);

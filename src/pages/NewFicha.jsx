@@ -48,7 +48,7 @@ export default function NewFicha() {
   const esCatalogo = form.tipoModelo === "competicion";
   const entry = esCatalogo ? getBopEntry(form.bopId) : null;
   const showCombustible = needsCombustible(form.admision);
-  const showDiametro = needsDiametro(form.admision, form.combustible);
+  const showDiametro = needsDiametro(form.admision);
 
   function setTipoModelo(e) {
     const tipoModelo = e.target.value;
@@ -440,10 +440,7 @@ export default function NewFicha() {
               <div style={{ color: "#A9B0C3", fontSize: 13, marginTop: 6 }}>Índice FTR · más alto es más rápido</div>
               {valid && (
                 <div style={{ color: "#A9B0C3", fontSize: 13, marginTop: 6 }}>
-                  {evaluation.fuentePotencia === "catalogo"
-                    ? "Potencia según reglamento de la copa"
-                    : "Potencia estimada"}
-                  : {esCatalogo ? evaluation.potenciaCV : `≈ ${Math.round(evaluation.potenciaCV)}`} CV ·{" "}
+                  {esCatalogo && `Potencia según reglamento de la copa: ${evaluation.potenciaCV} CV · `}
                   {evaluation.pesoEfectivo} kg
                 </div>
               )}

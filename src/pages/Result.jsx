@@ -70,11 +70,13 @@ export default function Result() {
           <div style={{ padding: 36 }}>
             <div style={{ fontSize: 22, fontWeight: 700, color: 'var(--ink)', marginBottom: 4 }}>{ficha.fabricante} {ficha.modelo}</div>
             <div style={{ color: 'var(--muted)', fontSize: 14, marginBottom: 28 }}>
-              {ficha.fuentePotencia === 'catalogo' ? 'Modelo de competición, conforme a la copa (BoP)' : 'Derivado de calle / libremente modificado'} · {potenciaLabel(ficha)} · {ficha.pesoEfectivo ?? ficha.peso} kg · {cajaLabel(ficha)}
+              {ficha.fuentePotencia === 'catalogo' ? 'Modelo de competición, conforme a la copa (BoP)' : 'Derivado de calle / libremente modificado'}{ficha.fuentePotencia === 'catalogo' ? ` · ${potenciaLabel(ficha)}` : ''} · {ficha.pesoEfectivo ?? ficha.peso} kg · {cajaLabel(ficha)}
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0,1fr))', gap: 28, marginBottom: 32 }}>
-              <Field label={ficha.fuentePotencia === 'catalogo' ? 'Potencia (reglamento copa)' : 'Potencia (estimada)'} value={potenciaLabel(ficha)} />
+              {ficha.fuentePotencia === 'catalogo' && (
+                <Field label="Potencia (reglamento copa)" value={potenciaLabel(ficha)} />
+              )}
               <Field label="Peso (marcha + piloto)" value={`${ficha.pesoEfectivo ?? ficha.peso} kg`} />
               <Field label="Caja de cambios" value={cajaLabel(ficha)} />
               {ficha.fuentePotencia !== 'catalogo' && (
@@ -82,7 +84,7 @@ export default function Result() {
                   <Field label="Cilindrada" value={`${ficha.cilindrada} cc`} />
                   <Field label="Admisión" value={ADMISION_LABEL[ficha.admision] ?? ficha.admision} />
                   {ficha.admision === 'Turbo' && <Field label="Combustible" value={ficha.combustible} />}
-                  {ficha.diametro && ficha.admision !== 'NA' && ficha.combustible !== 'Diésel' && <Field label="Inductor turbo" value={`${ficha.diametro} mm`} />}
+                  {ficha.diametro && ficha.admision !== 'NA' && <Field label="Inductor turbo" value={`${ficha.diametro} mm`} />}
                   <Field label="Cilindros / válvulas" value={`${ficha.cilindros} cil. · ${ficha.valvulas} v/cil.`} />
                   <Field label="Motor de origen" value={ficha.motorOriginal === 'No' ? 'No' : 'Sí'} />
                 </>

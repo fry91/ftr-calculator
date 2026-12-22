@@ -40,7 +40,7 @@ function buildSections(ficha) {
     title: '2. POTENCIA Y PESO',
     rows: [
       ['Tipo de modelo', esCatalogo ? 'Competición: conforme a la copa (BoP)' : 'Derivado de calle / libremente modificado'],
-      [esCatalogo ? 'Potencia (fijada por el reglamento de la copa)' : 'Potencia estimada', `${esCatalogo ? '' : 'aprox. '}${esCatalogo ? ficha.potenciaCV : Math.round(ficha.potenciaCV)} CV`],
+      ...(esCatalogo ? [['Potencia (fijada por el reglamento de la copa)', `${ficha.potenciaCV} CV`]] : []),
       ['Peso en orden de marcha + piloto', `${ficha.pesoEfectivo ?? ficha.peso} kg`],
     ],
   });
@@ -51,7 +51,7 @@ function buildSections(ficha) {
       ['Tipo de admisión', ADMISION_LABEL[ficha.admision] ?? ficha.admision],
     ];
     if (ficha.admision === 'Turbo') motorRows.push(['Tipo de combustible', ficha.combustible]);
-    if (ficha.diametro && ficha.admision !== 'NA' && ficha.combustible !== 'Diésel') {
+    if (ficha.diametro && ficha.admision !== 'NA') {
       motorRows.push(['Diámetro inductor carcasa del compresor', `${ficha.diametro} mm`]);
     }
     motorRows.push(['Número de cilindros', String(ficha.cilindros)]);

@@ -249,6 +249,28 @@
       "fuente": "Texto aportado por el proyecto (copa monomarca V-Line Org, base mecánica cercana a serie: 2.5 de 6 cilindros, ~192 CV). El reglamento deportivo (https://www.fca.cat/media/content/Reglament-Esportiu-V-Line-Emotions-202020200129.pdf) reserva la copa al BMW 325i E36 (coupé y 4 puertas, 1991-1996) modificado con el kit del trofeo, pero no fija potencia ni peso. Según el proyecto, es una copa hecha sobre el BMW 325i E36 de calle, así que se usan la potencia de serie (192 CV) y el peso DIN de serie (~1330 kg); si aparece el peso real de un coche de la copa, sustituirlo."
     },
     {
+      "id": "bmw-m2-cs-racing-450",
+      "fabricante": "BMW",
+      "modelo": "M2 CS Racing (F87) 450 CV",
+      "cajaCambios": "Automática",
+      "tipoCajaAutomatica": "Doble embrague",
+      "potenciaCV": 450,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "bop",
+      "fuente": "Texto aportado por el proyecto: BMW M2 CS Racing (F87), 2.979 cc biturbo, caja DCT de 7 velocidades. BMW permite configurar la potencia entre 280 y 450 CV mediante 'power sticks' (BMW M Motorsport). El reglamento técnico del Campeonato de España GT-CET 2026 fija un peso mínimo de 1500 kg sin piloto ni combustible para el M2 (rfeda.es). Tiempos reales en Ricardo Tormo con esta configuración (GT-CET 2026): 1:44.276-1:45.255, a ~34 milésimas del Peugeot 308 Racing Cup y del Mercedes AMG GT4 en la misma sesión. Esta ficha corresponde a la configuración de máxima potencia; exigir verificación del mapa de motor antes de clasificar con ella."
+    },
+    {
+      "id": "bmw-m2-cs-racing-365",
+      "fabricante": "BMW",
+      "modelo": "M2 CS Racing (F87) 365 CV",
+      "cajaCambios": "Automática",
+      "tipoCajaAutomatica": "Doble embrague",
+      "potenciaCV": 365,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "bop",
+      "fuente": "Texto aportado por el proyecto: misma base mecánica que la ficha de 450 CV, configurada a 365 CV mediante 'power stick' de BMW M Motorsport. En las 12 Horas de Mugello 2023, en la misma sesión de clasificación, la versión de 450 CV rodó 3,506 s/vuelta más rápido que esta de 365 CV. Usar esta ficha solo si el comisario técnico puede verificar que el coche lleva el mapa de motor de 365 CV; en caso de duda, clasificar con la ficha de 450 CV."
+    },
+    {
       "id": "toyota-aygo-copa-kobe",
       "fabricante": "Toyota",
       "modelo": "Aygo Copa Kobe Motor",

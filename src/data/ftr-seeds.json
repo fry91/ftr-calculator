@@ -329,6 +329,23 @@
       "bopId": "cupra-tcr-vz"
     },
     {
+      "fabricante": "BMW",
+      "modelo": "M2 CS Racing (F87) 450 CV",
+      "cilindrada": 2979,
+      "peso": 1600,
+      "traccion": "RWD",
+      "admision": "Biturbo",
+      "combustible": "Gasolina",
+      "diametro": "",
+      "motorOriginal": "Si",
+      "carroceria": "Turismo",
+      "posicionMotor": "Delantero",
+      "cilindros": 6,
+      "valvulas": 4,
+      "origen": "manual-2026",
+      "bopId": "bmw-m2-cs-racing-450"
+    },
+    {
       "fabricante": "Datsun",
       "modelo": "1200",
       "cilindrada": 1171,
