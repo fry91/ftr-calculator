@@ -1,13 +1,13 @@
 # 05 — Dudas y estimaciones de los seeds ampliados
 
-Este documento acompaña a `app/src/data/ftr-seeds.json` (versión `0.2-csv-y-excepciones`).
+Este documento acompaña a `src/data/ftr-seeds.json` (versión `0.2-csv-y-excepciones`).
 Recoge **todas las dudas, estimaciones y decisiones de criterio** tomadas al investigar
 los datos técnicos de los 32 coches añadidos a los 15 ya documentados en
 `03-simulacion.md`. A propósito **no se mete nada de esto en el JSON de seeds**: el JSON
 solo lleva el dato final elegido, nunca la incertidumbre.
 
 Los 32 coches nuevos son:
-- **5 exclusivos del CSV** `participantes (18).csv` que no estaban en la simulación de 15
+- **5 exclusivos del CSV de participantes 2026** (eliminado del repo tras extraer los coches, por contener datos personales) que no estaban en la simulación de 15
   (BMW M3 E36, Cupra León Competición VZ TCR, Datsun 1200, Ford Escort MKII RS1800, SEAT
   León Cupra TCR DSG) → `origen: "csv-2026"`.
 - **27 de la lista histórica de "excepciones"** (coches que se clasificaban a ojo antes de

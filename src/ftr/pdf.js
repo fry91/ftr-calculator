@@ -1,7 +1,7 @@
 import { jsPDF } from 'jspdf';
 
 // Ficha técnica en PDF, inspirada en el formato de la ficha técnica del
-// Performance Factor de la FIA (ver FIA-PF-technical-sheet.html del
+// Performance Factor de la FIA (ver docs/fuentes/FIA-PF-technical-sheet.html del
 // proyecto): cabecera con ID + índice, y tabla numerada por secciones.
 // A diferencia de aquella, esta es una PoC sin validez oficial — y lo dice
 // de forma explícita en varios sitios del documento, no solo una vez.

@@ -27,7 +27,7 @@ clasificación por FTR, más abajo, usa la numeración vigente (Clase 1 = más r
 | 2 | Citroën Xsara Kit Car 2.0 16V | 1998 | 1130 (estimado) | FWD | NA | — | 1.0 | **566** |
 | 2 | Peugeot 206 GTI 2.0 16V | 1997 | 1105 (1025 + 80) | FWD | NA | — | 1.0 | **553** |
 | 2 | Alfa Romeo GTV 1.750 1ª serie | 1779 | 1118 (1038 + 80) | **RWD** | NA | — | 1.0 | **628** |
-| 3 | Renault Clio Cup IV (RS16T turbo) | 1618 | 1195 (ficha FIA-PF-technical-sheet.html: "peso en carrera") | FWD | Turbo / Gasolina | **medido, 36.9mm** (misma ficha) | 1.566 | **437** |
+| 3 | Renault Clio Cup IV (RS16T turbo) | 1618 | 1195 (ficha docs/fuentes/FIA-PF-technical-sheet.html: "peso en carrera") | FWD | Turbo / Gasolina | **medido, 36.9mm** (misma ficha) | 1.566 | **437** |
 | 3 | Mini Cooper S R53 (compresor Eaton M45) | 1598 | 1295 (1215 + 80) | FWD | Compresor / Gasolina | asumido, 32-38mm | 1.559 | **520** |
 | 3 | SEAT León 1.8T 20VT (180cv) | 1781 | 1402 (1322 + 80) | FWD | Turbo / Gasolina | revisado, **≤32mm** | 1.445 | **545** |
 | 4 | Peugeot 308 Racing Cup | 1598 | 1180 (1100 + 80) | FWD | Turbo / Gasolina | asumido, 38-45mm | 1.719 | **430** |
@@ -102,7 +102,7 @@ medido por el comisario técnico en el coche físico, no estimado como aquí.
 - Xsara Kit Car: [Wikipedia](https://en.wikipedia.org/wiki/Citro%C3%ABn_Xsara_Kit_Car), [km77](https://www.km77.com/coches/citroen/xsara/1998/coupe/vts/xsara-coupe-20i-16v-vts/datos) (coche de calle)
 - 206 GTI: [Carfolio](https://www.carfolio.com/peugeot-206-gti-2.0-16v-77451), [Espíritu Racer](https://espirituracer.com/cochedeldia/coche-del-dia-peugeot-206-gti-2-0/)
 - Alfa GTV 1750: [Carfolio](https://www.carfolio.com/alfa-romeo-1750-gtv-16478), [Zeperfs](https://zeperfs.com/en/fiche2850-alfa-romeo-1750-gtv.htm)
-- Clio Cup IV: `FIA-PF-technical-sheet.html` (ficha técnica real del proyecto, campos 14/19-21/31), [GTPlanet](https://www.gtplanet.net/forum/threads/renault-clio-4-r-s-cup-2014.319740/), [RacingCarNetwork](https://racingcarnetwork.com/wiki/renault-clio-cup-iv/)
+- Clio Cup IV: `docs/fuentes/FIA-PF-technical-sheet.html` (ficha técnica real del proyecto, campos 14/19-21/31), [GTPlanet](https://www.gtplanet.net/forum/threads/renault-clio-4-r-s-cup-2014.319740/), [RacingCarNetwork](https://racingcarnetwork.com/wiki/renault-clio-cup-iv/)
 - Mini Cooper S R53: [km77](https://www.km77.com/coches/mini/mini/2004/estandar/cooper-s/cooper-s/datos), [ClubMiniBCN](https://clubminibcn.com/?page_id=847)
 - SEAT León 1.8T 20VT: [km77](https://www.km77.com/coches/seat/leon/2000/5-puertas/sport/leon-18-20vt-sport/datos), [SEAT históricos](https://www.seatcocheshistoricos.es/SEATHistoricos/1990/leonmk1.php)
 - 308 Racing Cup: [Peugeot Sport Store](https://www.peugeotsport-store.com/en/documentations/detail/33-peugeot-308-racing-cup), [Autonoción](https://www.autonocion.com/peugeot-308-racing-cup-un-1-6-thp-con-308-cv-y-menos-de1-050-kg-para-el-nuevo-leon-de-carreras/), [51GT3](https://51gt3.com/en/cardb/details/peugeot-308-racing-cup-2-litre-and-below-small-engine-race-car-2018)
@@ -115,7 +115,7 @@ medido por el comisario técnico en el coche físico, no estimado como aquí.
 - **Ningún dato real del "diámetro de inductor de carcasa del compresor"** se encontró público
   para estos turbos de gasolina — es un dato que se mide físicamente en verificación técnica,
   no se publica normalmente. La única excepción es el **Clio Cup IV**, cuyo valor (36.9mm) se
-  tomó directamente de `FIA-PF-technical-sheet.html` (ver v0.6 más abajo). Los tramos de SEAT
+  tomó directamente de `docs/fuentes/FIA-PF-technical-sheet.html` (ver v0.6 más abajo). Los tramos de SEAT
   León, 308 Racing Cup y AMG GT4 siguen siendo estimaciones razonadas por tipo de preparación
   y conocimiento de ritmo real, no mediciones.
 - El **Mini Cooper S usa compresor volumétrico (Eaton M45)**, no turbo de gases — no tiene
@@ -179,7 +179,7 @@ medido por el comisario técnico en el coche físico, no estimado como aquí.
      del Williams, no el del 16V — se ha reutilizado para el Williams y se ha buscado un peso
      propio para el 16V.
   2. **Diámetro de turbo del Clio Cup IV corregido con un dato real**: el proyecto incluye
-     `FIA-PF-technical-sheet.html`, que resulta ser la ficha técnica real de un "Renault Clio
+     `docs/fuentes/FIA-PF-technical-sheet.html`, que resulta ser la ficha técnica real de un "Renault Clio
      R.S. Cup" — exactamente este coche (mismo motor 1618cc, caja secuencial, FWD). Esa ficha
      da el **diámetro inductor de carcasa del compresor medido: 36.9mm** (tramo 32-38mm, no
      el ≤32mm que se había asumido en v0.3) y un **peso en carrera de 1195 kg** (no 1145).
