@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import Nav from '../components/Nav';
 import { CLASSES } from '../ftr/classes';
 import { seedsByClase } from '../ftr/seeds';
@@ -6,6 +7,19 @@ function rangeLabel(c) {
   if (c.ftrMax === Infinity) return `FTR ≥ ${c.ftrMin}`;
   if (c.ftrMin === 0) return `FTR < ${c.ftrMax}`;
   return `${c.ftrMin} – ${c.ftrMax}`;
+}
+
+// Datos de la ficha para abrir /nueva-ficha ya rellenada con el coche de ejemplo.
+function prefillFrom(car) {
+  return {
+    fabricante: car.fabricante,
+    modelo: car.modelo,
+    potenciaCV: car.potenciaCVReferencia,
+    peso: car.peso,
+    cajaCambios: car.cajaCambios,
+    ...(car.tipoCajaAutomatica ? { tipoCajaAutomatica: car.tipoCajaAutomatica } : {}),
+    descripcion: 'Ejemplo de la página de clases. La potencia es una referencia, no una potencia verificada.',
+  };
 }
 
 export default function Classes() {
@@ -19,9 +33,9 @@ export default function Classes() {
           <div style={{ color: 'var(--muted)', fontSize: 14, fontWeight: 600, marginBottom: 6 }}>Un índice, cinco clases</div>
           <h1 style={{ margin: 0, fontSize: 32, fontWeight: 800, color: 'var(--ink)' }}>Las 5 clases FTR</h1>
           <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 15, lineHeight: 1.6 }}>
-            De mayor a menor rendimiento, independientemente del tipo de motor. Los coches de cada
-            fila son ejemplos reales, calculados con la fórmula vigente — no una lista cerrada ni
-            definitiva.
+            De mayor a menor rendimiento (FTR más alto = más rápido), independientemente del tipo de motor.
+            Los coches de cada fila son ejemplos reales, calculados con la fórmula vigente — no una
+            lista cerrada ni definitiva. Pulsa uno para abrirlo como ficha nueva con sus datos.
           </p>
         </div>
 
@@ -46,24 +60,45 @@ export default function Classes() {
                   <span style={{ color: 'var(--muted)', fontSize: 14 }}>Sin ejemplos todavía en esta clase.</span>
                 )}
                 {byClase[c.clase].map((car) => (
-                  <span
+                  <Link
                     key={`${car.fabricante}-${car.modelo}`}
-                    className="chip"
-                    style={{ background: '#fff', border: '1.5px solid var(--line)', color: 'var(--ink)', fontWeight: 500 }}
+                    to="/nueva-ficha"
+                    state={{ prefill: prefillFrom(car) }}
+                    className="chip chip-link"
+                    title="Abrir como ficha nueva con los datos de este coche"
+                    style={{ background: '#fff', border: '1.5px solid var(--line)', color: 'var(--ink)', fontWeight: 500, textDecoration: 'none' }}
                   >
                     {car.fabricante} {car.modelo}
-                    <span className="mono" style={{ color: 'var(--muted)', fontWeight: 600, marginLeft: 8 }}>{car.ftr}</span>
-                  </span>
+                    <span className="mono" style={{ color: 'var(--muted)', fontWeight: 600, marginLeft: 8 }}>{car.ftr.toFixed(1)}</span>
+                  </Link>
                 ))}
               </div>
             </div>
           ))}
         </div>
 
+        <div
+          className="card"
+          role="note"
+          style={{
+            marginTop: 24, padding: '16px 20px',
+            borderLeft: '4px solid var(--ink)', display: 'flex', gap: 14, alignItems: 'flex-start',
+          }}
+        >
+          <div className="mono" style={{ fontSize: 20, fontWeight: 800, color: 'var(--ink)', lineHeight: 1.2, flexShrink: 0 }}>90 kg</div>
+          <p style={{ margin: 0, color: 'var(--ink)', fontSize: 14, lineHeight: 1.6 }}>
+            <strong>El peso de la ficha incluye al piloto.</strong> Como referencia se toman{' '}
+            <strong>90&nbsp;kg de piloto con toda su indumentaria</strong> (mono, casco, HANS, guantes
+            y botas). Al rellenar la ficha, indica el peso del coche listo para rodar{' '}
+            <strong>más esos 90&nbsp;kg</strong>, aunque el piloto real pese más o menos.
+          </p>
+        </div>
+
         <p style={{ textAlign: 'center', color: 'var(--muted)', fontSize: 12, marginTop: 20, lineHeight: 1.5 }}>
-          Rangos y ejemplos calibrados con una simulación inicial — pendientes de validación real.
-          Ver <span className="mono">docs/03-simulacion.md</span>, <span className="mono">docs/04-clases.json</span> y{' '}
-          <span className="mono">docs/05-seeds-dudas.md</span> en el proyecto.
+          Fórmula experimental v0.2.1, no homologada. La potencia de los ejemplos es una referencia de
+          catálogo, copa o BoP, no una potencia verificada. Ver{' '}
+          <span className="mono" style={{ whiteSpace: 'nowrap' }}>docs/02-formula-y-ficha.md</span> y{' '}
+          <span className="mono" style={{ whiteSpace: 'nowrap' }}>docs/04-clases.json</span>.
         </p>
       </div>
     </div>

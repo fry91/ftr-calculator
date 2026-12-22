@@ -1,21 +1,17 @@
 import { generateFtrId } from './id';
 
-const STORAGE_KEY = 'ftr.fichas.v1';
+// v2: fichas de la fórmula v0.2.1 (con potencia). Las de 'ftr.fichas.v1' no se
+// leen ni se borran: no tienen potencia, así que no se pueden recalcular.
+const STORAGE_KEY = 'ftr.fichas.v2';
 
 export function defaultFichaInput() {
   return {
     fabricante: '',
     modelo: '',
-    motorOriginal: 'Si',
-    carroceria: 'Turismo',
-    cilindrada: '',
-    posicionMotor: 'Delantero',
+    potenciaCV: '',
     peso: '',
-    traccion: 'FWD',
     cajaCambios: 'Manual',
-    admision: 'NA',
-    combustible: 'Gasolina',
-    diametro: '',
+    tipoCajaAutomatica: 'Doble embrague',
     descripcion: '',
   };
 }

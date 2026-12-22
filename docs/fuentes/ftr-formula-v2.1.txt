@@ -1,0 +1,35 @@
+// FTR FACV - propuesta experimental v0.2.1 (no homologada).
+// Peso en kg en carrera; potencia en CV métricos, según protocolo común.
+export const VERSION = '0.2.1';
+export const CLASES = Object.freeze({ baja: 5, mediaBaja: 4, media: 3, alta: 2, gt: 1 });
+export const CLASES_FACV_ASCENDENTES = Object.freeze({ baja: 1, mediaBaja: 2, media: 3, alta: 4, gt: 5 });
+export const LIMITES = Object.freeze({ mediaBaja: 120, media: 177, alta: 225, gt: 325 });
+
+export function clasificarFTR(ftr, clases = CLASES) {
+  if (!Number.isFinite(ftr) || ftr <= 0) throw new RangeError('FTR inválido');
+  return ftr < LIMITES.mediaBaja ? clases.baja : ftr < LIMITES.media ? clases.mediaBaja :
+    ftr < LIMITES.alta ? clases.media : ftr < LIMITES.gt ? clases.alta : clases.gt;
+}
+
+export function calcularFTR(coche, clases = CLASES) {
+  const { peso, potenciaCV, cajaCambios, tipoCajaAutomatica } = coche;
+  if (!Number.isFinite(peso) || peso <= 0 || !Number.isFinite(potenciaCV) || potenciaCV <= 0)
+    throw new RangeError('Se requiere peso en kg y potencia CV positivos y comparables');
+  if (!['Manual', 'Secuencial', 'Automática'].includes(cajaCambios))
+    throw new RangeError('Tipo de cambio sin verificar');
+  if (cajaCambios === 'Automática' && !['Doble embrague', 'Convencional'].includes(tipoCajaAutomatica))
+    throw new RangeError('Especifica el subtipo de caja automática');
+  const factorCambio = cajaCambios === 'Secuencial' ||
+    (cajaCambios === 'Automática' && tipoCajaAutomatica === 'Doble embrague') ? 1.04 : 1;
+  // Se elimina el antiguo multiplicador por GT/silueta hasta medir aero y neumáticos.
+  const factorArquitectura = 1;
+  const ftr = (1000 * potenciaCV / peso) * factorCambio;
+  return { version: VERSION, ftr, ftrMostrado: Math.round(ftr * 10) / 10,
+    clase: clasificarFTR(ftr, clases), factorCambio, factorArquitectura };
+}
+
+// Una referencia de catálogo no es una verificación de la unidad.
+export function simularFTR(coche, clases = CLASES) {
+  return { ...calcularFTR({ ...coche, potenciaCV: coche.potenciaCVReferencia }, clases),
+    provisional: true, potenciaCVReferencia: coche.potenciaCVReferencia };
+}

@@ -1,5 +1,7 @@
 # 05 — Dudas y estimaciones de los seeds ampliados
 
+> **Documento histórico.** Describe la fórmula anterior a la v0.2.1 (basada en cilindrada) y sus cifras ya no coinciden con la aplicación. Ver `02-formula-y-ficha.md`.
+
 Este documento acompaña a `src/data/ftr-seeds.json` (versión `0.2-csv-y-excepciones`).
 Recoge **todas las dudas, estimaciones y decisiones de criterio** tomadas al investigar
 los datos técnicos de los 32 coches añadidos a los 15 ya documentados en

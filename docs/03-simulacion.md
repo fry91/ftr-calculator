@@ -1,5 +1,7 @@
 # Simulación: cálculo de FTR sobre coches reales del CSV
 
+> **Documento histórico.** Describe la fórmula anterior a la v0.2.1 (basada en cilindrada) y sus cifras ya no coinciden con la aplicación. Ver `02-formula-y-ficha.md`.
+
 Fórmula aplicada: `FTR = round(1000 × peso_kg / (cilindrada_cc × multiplicador_admisión × factor_tracción × factor_caja × factor_motor × factor_carrocería × factor_posición_motor))`,
 con el multiplicador de admisión atenuado en cilindradas pequeñas, y con un incremento reducido
 específico para turbodiésel (ver `02-formula-y-ficha.md`). Los 15 coches de esta simulación se

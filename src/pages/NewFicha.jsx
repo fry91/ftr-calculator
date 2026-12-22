@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import Nav from '../components/Nav';
 import HelpIcon from '../components/HelpIcon';
 import ClassGauge from '../components/ClassGauge';
-import { evaluateFicha, needsCombustible, needsDiametro } from '../ftr/formula';
+import { evaluateFicha, factorCambio, SUBTIPOS_AUTOMATICA } from '../ftr/formula';
 import { classColor } from '../ftr/classes';
 import { createFicha, defaultFichaInput, getFicha, updateFicha } from '../ftr/storage';
 import { MAKES } from '../ftr/makes';
@@ -36,14 +36,13 @@ export default function NewFicha() {
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
   const evaluation = useMemo(() => evaluateFicha(form), [form]);
-  const { ftr, clase, pct, upNeeded, downNeeded } = evaluation;
+  const { valid, ftr, clase, pct, upNeeded, downNeeded } = evaluation;
 
-  const showCombustible = needsCombustible(form.admision);
-  const showDiametro = needsDiametro(form.admision, form.combustible);
-  const showCompresorNota = form.admision === 'Compresor';
+  const cambio = factorCambio(form.cajaCambios, form.tipoCajaAutomatica);
 
   function handleSubmit(e) {
     e.preventDefault();
+    if (!valid) return;
     const payload = { ftr, clase };
     const saved = isEdit ? updateFicha(id, form, payload) : createFicha(form, payload);
     navigate(`/ficha/${saved.id}`);
@@ -70,7 +69,7 @@ export default function NewFicha() {
           </div>
           <h1 style={{ margin: 0, fontSize: 32, fontWeight: 800, color: 'var(--ink)' }}>Datos técnicos del vehículo</h1>
           <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 15, maxWidth: 640 }}>
-            Solo lo imprescindible para calcular el índice. No se declara potencia.
+            Solo lo imprescindible para calcular el índice: potencia, peso y tipo de cambio. FTR = potencia / peso, así que un FTR más alto es un coche más rápido.
           </p>
         </div>
 
@@ -105,104 +104,38 @@ export default function NewFicha() {
               </div>
             </div>
 
+            <div style={SECTION_LABEL}>Potencia y peso</div>
+
             <div style={ROW}>
               <div className="field">
-                <label>Motor de origen de fábrica <HelpIcon text="Indica si el vehículo monta el motor homologado de fábrica para ese modelo. Un motor distinto ('injerto') penaliza el índice para no premiar rendimiento oculto." /></label>
-                <select value={form.motorOriginal} onChange={set('motorOriginal')}>
-                  <option value="Si">Sí</option>
-                  <option value="No">No</option>
-                </select>
+                <label>Potencia (CV) <HelpIcon text="Potencia máxima en CV métricos, medida con el mismo protocolo para todos los participantes. Un dato de catálogo o de copa no verifica la potencia real de la unidad." /></label>
+                <input type="number" min="1" step="any" value={form.potenciaCV} onChange={set('potenciaCV')} required />
               </div>
               <div className="field">
-                <label>Tipo de carrocería <HelpIcon text="Turismo: coche de calle preparado. GT: carrocería de competición con relación directa con un modelo de producción. Silueta: chasis tubular de competición, carrocería solo visual sin relación mecánica con ningún coche de calle — penaliza el índice." /></label>
-                <select value={form.carroceria} onChange={set('carroceria')}>
-                  <option value="Turismo">Turismo</option>
-                  <option value="GT">GT</option>
-                  <option value="Silueta">Silueta</option>
-                </select>
+                <label>Peso en orden de marcha + piloto (kg) <HelpIcon text="Peso del coche listo para rodar más el piloto. Se toman como referencia 90 kg de piloto con toda su indumentaria, aunque el piloto real pese más o menos." /></label>
+                <input type="number" min="1" step="any" value={form.peso} onChange={set('peso')} required />
               </div>
             </div>
 
-            <div style={SECTION_LABEL}>Motor</div>
+            <div style={SECTION_LABEL}>Transmisión</div>
 
             <div style={ROW}>
               <div className="field">
-                <label>Cilindrada (cc) <HelpIcon text="Cilindrada real del motor, según ficha de homologación." /></label>
-                <input type="number" min="0" value={form.cilindrada} onChange={set('cilindrada')} required />
-              </div>
-              <div className="field">
-                <label>Tipo de admisión <HelpIcon text="Atmosférico no lleva sobrealimentación. Turbo y compresor añaden un multiplicador según su tamaño." /></label>
-                <select value={form.admision} onChange={set('admision')}>
-                  <option value="NA">Atmosférico</option>
-                  <option value="Turbo">Turbo</option>
-                  <option value="Compresor">Compresor</option>
-                </select>
-              </div>
-            </div>
-
-            <div style={ROW}>
-              <div className="field">
-                <label>Posición del motor <HelpIcon text="Delantero y trasero reparten el peso de forma similar a un coche de calle. El motor central mejora el reparto de pesos y la motricidad, por lo que penaliza ligeramente el índice." /></label>
-                <select value={form.posicionMotor} onChange={set('posicionMotor')}>
-                  <option value="Delantero">Delantero</option>
-                  <option value="Trasero">Trasero</option>
-                  <option value="Central">Central</option>
-                </select>
-              </div>
-            </div>
-
-            {(showCombustible || showDiametro) && (
-              <div style={ROW}>
-                {showCombustible && (
-                  <div className="field">
-                    <label>Tipo de combustible <HelpIcon text="Un turbodiésel de serie no se valora igual que un turbo de competición en gasolina." /></label>
-                    <select value={form.combustible} onChange={set('combustible')}>
-                      <option value="Gasolina">Gasolina</option>
-                      <option value="Diésel">Diésel</option>
-                    </select>
-                  </div>
-                )}
-                {showDiametro && (
-                  <div className="field">
-                    <label>Diámetro inductor carcasa compresor (mm) <HelpIcon text="Mismo dato que usa la ficha técnica de la FIA. Se mide con pie de rey sin desmontar el motor." /></label>
-                    <input type="number" min="0" value={form.diametro} onChange={set('diametro')} required />
-                  </div>
-                )}
-              </div>
-            )}
-
-            {showCompresorNota && (
-              <div style={{ background: '#F7F6F2', borderRadius: 10, padding: '14px 16px', fontSize: 13, color: 'var(--muted)', lineHeight: 1.5 }}>
-                Compresor volumétrico: se estima con el mismo criterio que un turbo mediano, a falta de un dato medido equivalente.
-              </div>
-            )}
-
-            <div style={SECTION_LABEL}>Peso y transmisión</div>
-
-            <div style={ROW}>
-              <div className="field">
-                <label>Peso en orden de marcha + piloto (kg) <HelpIcon text="Peso del coche listo para rodar, incluyendo al piloto a bordo." /></label>
-                <input type="number" min="0" value={form.peso} onChange={set('peso')} required />
-              </div>
-              <div className="field">
-                <label>Tracción <HelpIcon text="FWD y RWD cuentan igual en la fórmula (tracción simple); 4WD suma un factor de rendimiento." /></label>
-                <select value={form.traccion} onChange={set('traccion')}>
-                  <option value="FWD">FWD</option>
-                  <option value="RWD">RWD</option>
-                  <option value="4WD">4WD</option>
-                </select>
-              </div>
-            </div>
-
-            <div style={ROW}>
-              <div className="field">
-                <label>Caja de cambios <HelpIcon text="La secuencial reduce mucho el tiempo de cambio de marcha frente a una manual, lo que mejora el rendimiento real en pista." /></label>
+                <label>Caja de cambios <HelpIcon text="Una caja secuencial, o una automática de doble embrague, reduce el tiempo de cambio y suma un ×1.04 al índice. Una manual o una automática convencional no suman nada." /></label>
                 <select value={form.cajaCambios} onChange={set('cajaCambios')}>
                   <option value="Manual">Manual</option>
                   <option value="Automática">Automática</option>
                   <option value="Secuencial">Secuencial</option>
                 </select>
               </div>
+              {form.cajaCambios === 'Automática' && (
+                <div className="field">
+                  <label>Tipo de automática <HelpIcon text="Doble embrague (DSG, PDK, S tronic...) suma ×1.04. Convencional (convertidor de par) no suma." /></label>
+                  <select value={form.tipoCajaAutomatica} onChange={set('tipoCajaAutomatica')}>
+                    {SUBTIPOS_AUTOMATICA.map((t) => <option key={t} value={t}>{t}</option>)}
+                  </select>
+                </div>
+              )}
             </div>
 
             <div className="field">
@@ -223,11 +156,19 @@ export default function NewFicha() {
           }}>
             <div style={{ color: '#A9B0C3', fontSize: 13, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.04em' }}>Vista previa en vivo</div>
             <div>
-              <div className="mono" style={{ fontSize: 56, fontWeight: 600, color: '#fff', lineHeight: 1 }}>{ftr}</div>
-              <div style={{ color: '#A9B0C3', fontSize: 13, marginTop: 6 }}>Índice FTR · más bajo es más rápido</div>
+              <div className="mono" style={{ fontSize: 56, fontWeight: 600, color: '#fff', lineHeight: 1 }}>{valid ? ftr.toFixed(1) : '—'}</div>
+              <div style={{ color: '#A9B0C3', fontSize: 13, marginTop: 6 }}>
+                Índice FTR · más alto es más rápido{valid && cambio > 1 ? ` · incluye caja ×${cambio}` : ''}
+              </div>
             </div>
-            <div className="chip" style={{ background: classColor(clase), color: '#fff', alignSelf: 'flex-start' }}>Clase {clase}</div>
-            <ClassGauge pct={pct} clase={clase} upNeeded={upNeeded} downNeeded={downNeeded} theme="dark" />
+            {valid ? (
+              <>
+                <div className="chip" style={{ background: classColor(clase), color: '#fff', alignSelf: 'flex-start' }}>Clase {clase}</div>
+                <ClassGauge pct={pct} clase={clase} upNeeded={upNeeded} downNeeded={downNeeded} theme="dark" />
+              </>
+            ) : (
+              <div style={{ color: '#A9B0C3', fontSize: 13, lineHeight: 1.5 }}>Introduce la potencia y el peso para ver la clase.</div>
+            )}
           </div>
 
         </form>

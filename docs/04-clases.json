@@ -1,48 +1,70 @@
 {
   "nombre_indice": "FTR",
-  "descripcion": "Ficha Técnica de Rendimiento. Entero sin decimales (= 1000 × peso_kg / cilindrada_efectiva, cilindrada_efectiva incluye multiplicador_admisión × factor_tracción × factor_caja × factor_motor × factor_carrocería × factor_posición_motor). Valor más bajo = coche más rápido/potente.",
-  "version": "0.9-clio-corregido",
-  "nota": "Rangos calibrados con la simulación de 15 coches reales (ver docs/03-simulacion.md), todos asumidos con factor_caja=1.0 (Manual), factor_motor=1.0 (motor de origen), factor_carrocería=1.0 (Turismo) y factor_posición_motor=1.0 (delantero/trasero) por falta de dato real, salvo una excepción (Ligier JS2R, no recalculada — ver 03-simulacion.md) — los rangos numéricos no cambian hasta que se recalibre con datos reales. Numeración invertida respecto a versiones anteriores: la Clase 1 es ahora la banda de rendimiento MÁS ALTA (FTR más bajo) y la Clase 5 la MÁS BAJA (FTR más alto). La clase es una banda de rendimiento pura: no implica ningún tipo de motor, admisión, tracción, caja de cambios o carrocería concretos. Un motor atmosférico grande y pesado (p.ej. un BMW M3 E36 3.2L) puede caer en cualquier clase según su FTR real. v0.9: la fila 'Clio 16V/Williams' se dividió en dos coches distintos (motor 1.8L vs 2.0L) y el diámetro de turbo del Clio Cup IV se corrigió con el dato real medido de docs/fuentes/FIA-PF-technical-sheet.html (ver 03-simulacion.md, v0.6) — por eso cambió de Clase 3 a Clase 2. Sigue siendo un BORRADOR: muestra pequeña, varios datos de turbo estimados (no medidos). Pendiente de más validación con usuarios/comisarios antes de uso oficial.",
+  "descripcion": "Ficha Técnica de Rendimiento. FTR = 1000 × potencia_CV / peso_kg × factor_cambio (ver 02-formula-y-ficha.md). Un decimal. Valor más ALTO = coche más rápido.",
+  "version": "0.2.1",
+  "nota": "Límites de docs/fuentes/ftr-formula-v2.1.txt (propuesta experimental, no homologada). Límite inferior incluido, superior excluido. Los ejemplos usan la potencia de referencia de src/data/ftr-seeds.json (catálogo, copa o BoP; no verificada). Numeración: la Clase 1 es la más rápida y la Clase 5 la más lenta. La clase es una banda de rendimiento pura, sin relación con motor, admisión, tracción o carrocería.",
   "clases": [
     {
       "clase": 1,
       "nombre": "Clase 1",
-      "descripcion": "Banda de rendimiento más alta: el FTR más bajo de las 5 clases",
-      "ftr_min": 0,
-      "ftr_max": 370,
-      "ejemplos_simulacion": ["Mercedes-AMG GT4 (176)", "Ligier JS2R (305)"]
+      "descripcion": "Banda de rendimiento más alta: el FTR más alto",
+      "ftr_min": 325,
+      "ejemplos_simulacion": [
+        "Porsche 911 Cup 992.2 (392.5)",
+        "Mercedes AMG GT4 (334.5)"
+      ],
+      "ftr_max": 999999
     },
     {
       "clase": 2,
       "nombre": "Clase 2",
       "descripcion": "Segunda banda de rendimiento más alta",
-      "ftr_min": 370,
-      "ftr_max": 490,
-      "ejemplos_simulacion": ["Peugeot 308 Racing Cup (430)", "Renault Clio Cup IV (437)", "Porsche 968 Club Sport (468)"]
+      "ftr_min": 225,
+      "ftr_max": 325,
+      "ejemplos_simulacion": [
+        "Ligier JS2R (317.9)",
+        "Audi TT Cup (314.3)",
+        "Cupra TCR VZ (279.5)",
+        "Scirocco R-Cup (228.0)"
+      ]
     },
     {
       "clase": 3,
       "nombre": "Clase 3",
       "descripcion": "Banda de rendimiento intermedia",
-      "ftr_min": 490,
-      "ftr_max": 550,
-      "ejemplos_simulacion": ["Mini Cooper S (520)", "Renault Clio Williams (531)", "SEAT León 1.8T 20VT (545)"]
+      "ftr_min": 177,
+      "ftr_max": 225,
+      "ejemplos_simulacion": [
+        "BMW M3 E36 3.2 (214.0)",
+        "Renault Clio Cup IV X98 (191.5)",
+        "León Supercopa MK1 (183.2)"
+      ]
     },
     {
       "clase": 4,
       "nombre": "Clase 4",
       "descripcion": "Segunda banda de rendimiento más baja",
-      "ftr_min": 550,
-      "ftr_max": 615,
-      "ejemplos_simulacion": ["Peugeot 206 GTI (553)", "Citroën Xsara Kit Car (566)", "Renault Clio 16V (584)", "Renault Clio Cup III (601)"]
+      "ftr_min": 120,
+      "ftr_max": 177,
+      "ejemplos_simulacion": [
+        "Clio Cup III X85 (176.2)",
+        "Porsche 968 Club Sport (170.2)",
+        "Peugeot 206 GTI (123.8)",
+        "Saxo 1.6 16V VTS Secuencial (121.8)"
+      ]
     },
     {
       "clase": 5,
       "nombre": "Clase 5",
-      "descripcion": "Banda de rendimiento más baja: el FTR más alto de las 5 clases",
-      "ftr_min": 615,
-      "ftr_max": 999999,
-      "ejemplos_simulacion": ["Alfa Romeo GTV 1.750 (628)", "Citroën Saxo 1.6 16V VTS (640)", "Hyundai Accent Cup (644)", "Hyundai Getz Copa (659)"]
+      "descripcion": "Banda de rendimiento más baja: el FTR más bajo",
+      "ftr_min": 0,
+      "ftr_max": 120,
+      "ejemplos_simulacion": [
+        "Saxo 1.6 16V VTS (117.1)",
+        "Hyundai Getz Copa (114.0)",
+        "Hyundai Accent Copa 1.6 (93.8)",
+        "Datsun 1200 (87.3)"
+      ]
     }
   ]
 }

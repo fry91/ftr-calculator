@@ -5,8 +5,8 @@ import { CLASSES } from '../ftr/classes';
 const CURRENT_YEAR = new Date().getFullYear();
 
 const STEPS = [
-  { n: '01', title: 'Introduce los datos', body: 'Cilindrada, peso, tracción y admisión. Nada de potencia declarada.' },
-  { n: '02', title: 'Calculamos tu FTR', body: 'Misma fórmula para todos, con el peso en orden de marcha y piloto.' },
+  { n: '01', title: 'Introduce los datos', body: 'Potencia en CV, peso en orden de marcha con piloto y tipo de cambio.' },
+  { n: '02', title: 'Calculamos tu FTR', body: 'Misma fórmula para todos: relación potencia/peso con un factor por tipo de cambio.' },
   { n: '03', title: 'Te asignamos una clase', body: 'De la 1 a la 5, por rendimiento real, no por la etiqueta de hoy.' },
   { n: '04', title: 'Exporta tu ficha', body: 'PDF con ID único, fecha y FTR, lista para comisarios técnicos.' },
 ];
@@ -67,7 +67,7 @@ export default function Home() {
             ))}
           </div>
           <p style={{ textAlign: 'center', color: '#7C84A0', fontSize: 13, margin: '32px 0 0' }}>
-            FTR más bajo = coche más rápido. Rangos calibrados con la simulación inicial, pendientes de validación real.
+            FTR más alto = coche más rápido. Fórmula experimental v0.2.1, pendiente de validación real.
           </p>
         </div>
       </section>
