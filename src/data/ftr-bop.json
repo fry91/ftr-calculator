@@ -588,26 +588,6 @@
       "fuente": "Rango 400-450 PS (https://www.carwhere.com/porsche/racing/911-gt3-cup); se toma la parte alta para la 997.2; caja secuencial asumida. Referencia aproximada, no verificada."
     },
     {
-      "id": "radical-sr3",
-      "fabricante": "Radical",
-      "modelo": "SR3 XXR 1500",
-      "cajaCambios": "Secuencial",
-      "potenciaCV": 235,
-      "pesoMinimoKg": null,
-      "tipoLimitacion": "copa",
-      "fuente": "Radical: 232 bhp (~235 CV) y caja secuencial de 6 velocidades (https://racer.com/2022/12/20/new-radical-sr3-xxr-offers-more-power-and-precision/). Referencia aproximada, no verificada."
-    },
-    {
-      "id": "radical-sr10",
-      "fabricante": "Radical",
-      "modelo": "SR10 XXR",
-      "cajaCambios": "Secuencial",
-      "potenciaCV": 431,
-      "pesoMinimoKg": null,
-      "tipoLimitacion": "copa",
-      "fuente": "Radical: 425 bhp (431 PS), Hewland secuencial de 6 velocidades (https://www.evo.co.uk/radical/205648/radical-sr10-xxr-revealed-as-574bhpton-track-weapon). Referencia aproximada, no verificada."
-    },
-    {
       "id": "renault-clio-v6-trophy",
       "fabricante": "Renault",
       "modelo": "Clio V6 Trophy",
