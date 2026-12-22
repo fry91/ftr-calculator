@@ -1,0 +1,126 @@
+import { useMemo } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import Nav from '../components/Nav';
+import ClassGauge from '../components/ClassGauge';
+import { getFicha } from '../ftr/storage';
+import { classColor } from '../ftr/classes';
+import { gaugePercent, classDistances } from '../ftr/formula';
+import { exportFichaPdf } from '../ftr/pdf';
+
+const ADMISION_LABEL = { NA: 'Atmosférico', Turbo: 'Turbo', Compresor: 'Compresor' };
+
+export default function Result() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const ficha = useMemo(() => getFicha(id), [id]);
+
+  if (!ficha) {
+    return (
+      <div style={{ width: '100%', minHeight: '100%', background: 'var(--paper)' }}>
+        <Nav />
+        <div className="container-narrow" style={{ textAlign: 'center' }}>
+          <p style={{ color: 'var(--muted)', marginBottom: 20 }}>No se encontró esa ficha en este navegador.</p>
+          <Link to="/mis-fichas" className="btn btn-primary">Volver a mis fichas</Link>
+        </div>
+      </div>
+    );
+  }
+
+  const pct = gaugePercent(ficha.ftr);
+  const { upNeeded, downNeeded } = classDistances(ficha.ftr, ficha.clase);
+
+  function handleDuplicate() {
+    navigate('/nueva-ficha', { state: { prefill: ficha } });
+  }
+
+  return (
+    <div style={{ width: '100%', minHeight: '100%', background: 'var(--paper)' }}>
+      <Nav />
+      <div className="container-narrow">
+
+        <div style={{ textAlign: 'center', marginBottom: 28 }}>
+          <div className="chip" style={{ background: '#E7F6EE', color: '#1D9A6C', marginBottom: 14 }}>Ficha generada correctamente</div>
+          <h1 style={{ margin: 0, fontSize: 28, fontWeight: 800, color: 'var(--ink)' }}>Tu ficha técnica FTR</h1>
+        </div>
+
+        <div className="card" style={{ overflow: 'hidden' }}>
+
+          <div style={{
+            background: 'var(--navy)', padding: '32px 36px', display: 'flex',
+            justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 16,
+          }}>
+            <div>
+              <div style={{ color: '#A9B0C3', fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.05em', marginBottom: 8 }}>Identificador único</div>
+              <div className="mono" style={{ color: '#fff', fontSize: 20, fontWeight: 600 }}>{ficha.id}</div>
+              <div style={{ color: '#A9B0C3', fontSize: 13, marginTop: 6 }}>
+                Creada el {ficha.creada}{ficha.modificada !== ficha.creada ? ` · modificada el ${ficha.modificada}` : ''}
+              </div>
+            </div>
+            <div className="chip" style={{ background: classColor(ficha.clase), color: '#fff', fontSize: 14, padding: '8px 18px' }}>Clase {ficha.clase}</div>
+          </div>
+
+          <div style={{ padding: 36 }}>
+            <div style={{ fontSize: 22, fontWeight: 700, color: 'var(--ink)', marginBottom: 4 }}>{ficha.fabricante} {ficha.modelo}</div>
+            <div style={{ color: 'var(--muted)', fontSize: 14, marginBottom: 28 }}>
+              {ADMISION_LABEL[ficha.admision] ?? ficha.admision}
+              {ficha.admision === 'Turbo' ? ` · ${ficha.combustible}` : ''} · {ficha.traccion}
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0,1fr))', gap: 28, marginBottom: 32 }}>
+              <Field label="Cilindrada" value={`${ficha.cilindrada} cc`} />
+              <Field label="Peso (marcha + piloto)" value={`${ficha.peso} kg`} />
+              <Field label="Tracción" value={ficha.traccion} />
+              <Field label="Caja de cambios" value={ficha.cajaCambios} />
+              {ficha.diametro && <Field label="Diám. inductor compresor" value={`${ficha.diametro} mm`} />}
+              <Field label="Motor de origen" value={ficha.motorOriginal === 'No' ? 'No' : 'Sí'} />
+              <Field label="Tipo de carrocería" value={ficha.carroceria} />
+              <Field label="Posición del motor" value={ficha.posicionMotor} />
+            </div>
+
+            <div style={{ background: 'var(--paper)', borderRadius: 14, padding: 28 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, marginBottom: 24 }}>
+                <div>
+                  <div style={{ color: 'var(--muted)', fontSize: 13, marginBottom: 6 }}>Índice FTR</div>
+                  <div className="mono" style={{ fontSize: 42, fontWeight: 700, color: 'var(--ink)', lineHeight: 1 }}>{ficha.ftr}</div>
+                </div>
+                <div style={{ textAlign: 'right', maxWidth: 280 }}>
+                  <div style={{ color: 'var(--muted)', fontSize: 13, lineHeight: 1.5 }}>Más bajo es más rápido.</div>
+                </div>
+              </div>
+              <ClassGauge pct={pct} clase={ficha.clase} upNeeded={upNeeded} downNeeded={downNeeded} theme="light" />
+            </div>
+
+            {ficha.descripcion && (
+              <div style={{ marginTop: 24 }}>
+                <div style={{ color: 'var(--muted)', fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.04em', marginBottom: 6 }}>Descripción</div>
+                <div style={{ fontSize: 14, color: 'var(--ink)', lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{ficha.descripcion}</div>
+              </div>
+            )}
+          </div>
+
+          <div style={{ padding: '24px 36px', borderTop: '1px solid var(--line)', display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+            <button type="button" className="btn btn-primary" style={{ flex: 1, minWidth: 200 }} onClick={() => exportFichaPdf(ficha)}>
+              Descargar PDF
+            </button>
+            <button type="button" className="btn btn-secondary" onClick={handleDuplicate}>Duplicar para simular</button>
+            <Link to="/mis-fichas" className="btn btn-ghost">Volver a mis fichas</Link>
+          </div>
+
+        </div>
+
+        <p style={{ textAlign: 'center', color: 'var(--muted)', fontSize: 12, marginTop: 20, lineHeight: 1.5 }}>
+          Ficha guardada solo en este navegador · prueba de concepto sin backend
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function Field({ label, value }) {
+  return (
+    <div>
+      <div style={{ color: 'var(--muted)', fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.04em', marginBottom: 4 }}>{label}</div>
+      <div className="mono" style={{ fontSize: 18, fontWeight: 600, color: 'var(--ink)' }}>{value}</div>
+    </div>
+  );
+}
