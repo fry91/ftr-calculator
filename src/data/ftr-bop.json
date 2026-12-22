@@ -1,0 +1,683 @@
+{
+  "version": "0.1",
+  "nota": "Catálogo de coches de copa, trofeo o BoP, con la potencia (y el peso mínimo) que fija el reglamento. Lo mantiene la organización o un comisario técnico: el usuario no puede editarlo desde la aplicación. 'potenciaCV' es de referencia (ficha de la copa, prensa o hoja de BoP), no verificada. 'pesoMinimoKg' (null = sin mínimo conocido) es el peso mínimo con piloto que impone el BoP: la ficha usa el mayor entre el peso declarado y este mínimo. 'tipoLimitacion': 'copa' (kit o centralita monomarca) o 'bop' (balance de prestaciones).",
+  "modelos": [
+    {
+      "id": "hyundai-getz-copa-1-5-crdi",
+      "fabricante": "Hyundai",
+      "modelo": "Getz Copa (1.5 CRDi)",
+      "cajaCambios": "Manual",
+      "potenciaCV": 130,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "https://as.com/motor/2006/05/19/mas_motor/1148053822_850215.html"
+    },
+    {
+      "id": "renault-clio-cup-iii-x85",
+      "fabricante": "Renault",
+      "modelo": "Clio Cup III X85",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 205,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "https://www.gt-rs.com/NicoGt62/documents/renault/clio/clio3/dossier_presse_clio_cup_2007.pdf"
+    },
+    {
+      "id": "renault-clio-cup-iv-x98",
+      "fabricante": "Renault",
+      "modelo": "Clio Cup IV X98",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 220,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "https://www.renault.co.uk/motorsport/renault-sport-series.html"
+    },
+    {
+      "id": "peugeot-308-racing-cup",
+      "fabricante": "Peugeot",
+      "modelo": "308 Racing Cup",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 308,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "https://www.media.stellantis.com/em-en/peugeot/press/the-peugeot-308-racing-cup-bred-to-race"
+    },
+    {
+      "id": "mercedes-amg-gt4",
+      "fabricante": "Mercedes",
+      "modelo": "AMG GT4",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 476,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "bop",
+      "fuente": "https://www.adac-motorsport.de/en/adac-gt4-germany/vehicle/2026/mercedes-amg-gt4/"
+    },
+    {
+      "id": "ligier-js2r",
+      "fabricante": "Ligier",
+      "modelo": "JS2R",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 350,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "https://ligiereuropeanseries.com/cars/ligier-js2-r/"
+    },
+    {
+      "id": "porsche-911-cup-992-2",
+      "fabricante": "Porsche",
+      "modelo": "911 Cup 992.2",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 520,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "https://newsroom.porsche.com/es_ES/competicion/2025/nuevo-911-cup-40254.html"
+    },
+    {
+      "id": "cupra-tcr-vz",
+      "fabricante": "Cupra",
+      "modelo": "TCR VZ",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 340,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "bop",
+      "fuente": "https://www.seat-cupra-mediacenter.es/CUPRA-Brand/noticias/2025/dos-leones-compartiendo-mismo-dna"
+    },
+    {
+      "id": "seat-leon-cupra-tcr-dsg",
+      "fabricante": "SEAT",
+      "modelo": "León Cupra TCR DSG",
+      "cajaCambios": "Automática",
+      "tipoCajaAutomatica": "Doble embrague",
+      "potenciaCV": 330,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "bop",
+      "fuente": "https://www.seatcocheshistoricos.es/SEATHistoricos/2010/leoncupracer.php"
+    },
+    {
+      "id": "audi-tt-cup",
+      "fabricante": "Audi",
+      "modelo": "TT Cup",
+      "cajaCambios": "Automática",
+      "tipoCajaAutomatica": "Doble embrague",
+      "potenciaCV": 340,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "potenciaSinBoostCV": 310,
+      "fuente": "https://www.audi-mediacenter.com/de/audi-sport-tt-cup-2017-8033/download"
+    },
+    {
+      "id": "hyundai-coupe-copa-2-7-v6",
+      "fabricante": "Hyundai",
+      "modelo": "Coupé Copa (2.7 V6)",
+      "cajaCambios": "Manual",
+      "potenciaCV": 200,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Autopista.es (llega la Copa Coupé de Hyundai) y ficha aportada por el proyecto: V6 2.7 (2657 cc) atmosférico preparado por Meycom, 200 CV (167 CV de serie), electrónica precintada, 1120 kg el coche (sin piloto), caja manual de 6 velocidades."
+    },
+    {
+      "id": "mini-challenge-copa",
+      "fabricante": "Mini",
+      "modelo": "Challenge Copa",
+      "cajaCambios": "Manual",
+      "potenciaCV": 211,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "https://www.autofacil.es/mini-challenge-2009/"
+    },
+    {
+      "id": "mini-copa-racer",
+      "fabricante": "Mini",
+      "modelo": "Copa Racer",
+      "cajaCambios": "Manual",
+      "potenciaCV": 180,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa"
+    },
+    {
+      "id": "peugeot-207-copa",
+      "fabricante": "Peugeot",
+      "modelo": "207 Copa",
+      "cajaCambios": "Manual",
+      "potenciaCV": 175,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "https://autocity.com/autos/peugeot/207/peugeot-207-lw"
+    },
+    {
+      "id": "peugeot-rcz-copa",
+      "fabricante": "Peugeot",
+      "modelo": "RCZ Copa",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 250,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "https://www.sro-motorsports.com/images/TCFrance_Presentation201120_LD.pdf"
+    },
+    {
+      "id": "renault-clio-cup-v",
+      "fabricante": "Renault",
+      "modelo": "Clio Cup V",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 200,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "https://www.cliocup.fr/IMG/pdf/clio_cup_series_dossier_de_pre_sentation_2025.pdf"
+    },
+    {
+      "id": "seat-ibiza-trophy",
+      "fabricante": "SEAT",
+      "modelo": "Ibiza Trophy",
+      "cajaCambios": "Automática",
+      "tipoCajaAutomatica": "Doble embrague",
+      "potenciaCV": 200,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "https://www.motorpasion.com/seat/seat-ibiza-sc-trophy-2013-mas-y-mejor"
+    },
+    {
+      "id": "seat-leon-supercopa-mk1",
+      "fabricante": "SEAT",
+      "modelo": "León Supercopa MK1",
+      "cajaCambios": "Manual",
+      "potenciaCV": 251,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "https://www.seatcocheshistoricos.es/SEATHistoricos/1990/leonsupercopa24h.php"
+    },
+    {
+      "id": "seat-leon-supercopa-mk2",
+      "fabricante": "SEAT",
+      "modelo": "León Supercopa MK2",
+      "cajaCambios": "Automática",
+      "tipoCajaAutomatica": "Doble embrague",
+      "potenciaCV": 300,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "bop",
+      "fuente": "https://www.motorpasion.com/seat/seat-entrega-los-leon-supercopa"
+    },
+    {
+      "id": "seat-leon-supercopa-mk3",
+      "fabricante": "SEAT",
+      "modelo": "León Supercopa MK3",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 330,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "bop",
+      "fuente": "https://www.seatcocheshistoricos.es/SEATHistoricos/2010/leoncupracer.php"
+    },
+    {
+      "id": "volkswagen-scirocco-r-cup",
+      "fabricante": "Volkswagen",
+      "modelo": "Scirocco R-Cup",
+      "cajaCambios": "Automática",
+      "tipoCajaAutomatica": "Doble embrague",
+      "potenciaCV": 285,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "potenciaSinBoostCV": 235,
+      "fuente": "https://www.volkswagen-newsroom.com/en/scirocco-3-20082017-19654"
+    },
+    {
+      "id": "renault-megane-coupe-copa",
+      "fabricante": "Renault",
+      "modelo": "Mégane Coupé Copa",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 180,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Texto aportado por el proyecto: motor F3R 2.0 8v con centralita Magneti Marelli y caja secuencial SADEV de 6 velocidades; 'rozaba los 180 CV' en menos de 940 kg."
+    },
+    {
+      "id": "vortex-scirocco-gc10",
+      "fabricante": "Vortex",
+      "modelo": "Scirocco Silhouette GC10",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 350,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "bop",
+      "fuente": "Anuncio de venta aportado por el proyecto (350 CV, 980 kg, V6 Nissan, Sadev de 6 velocidades con levas). Motorpasión (2010, https://www.motorpasion.com/formula1/curiosidades-en-competicion-volkswagen-scirocco-gc10-de-gomez-competition) da 430 CV para el GC10 de Gomez Competición (V6 3.5 Nissan preparado por Sodemo), carrocería Scirocco sobre chasis tubular, y lo sitúa en el V de V. No es una copa monomarca: es un silhouette con reglamento de resistencia (BoP) cuya potencia exacta no está confirmada."
+    },
+    {
+      "id": "bmw-325i-e36-trofeo-325-emotions",
+      "fabricante": "BMW",
+      "modelo": "325i E36 Trofeo 325 Emotions",
+      "cajaCambios": "Manual",
+      "potenciaCV": 192,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Texto aportado por el proyecto (copa monomarca V-Line Org, base mecánica cercana a serie: 2.5 de 6 cilindros, ~192 CV). El reglamento deportivo (https://www.fca.cat/media/content/Reglament-Esportiu-V-Line-Emotions-202020200129.pdf) reserva la copa al BMW 325i E36 (coupé y 4 puertas, 1991-1996) modificado con el kit del trofeo, pero no fija potencia ni peso. Según el proyecto, es una copa hecha sobre el BMW 325i E36 de calle, así que se usan la potencia de serie (192 CV) y el peso DIN de serie (~1330 kg); si aparece el peso real de un coche de la copa, sustituirlo."
+    },
+    {
+      "id": "toyota-aygo-copa-kobe",
+      "fabricante": "Toyota",
+      "modelo": "Aygo Copa Kobe Motor",
+      "cajaCambios": "Manual",
+      "potenciaCV": 78,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Texto aportado por el proyecto y prensa (Autofácil, Diariomotor: 69 CV de serie → unos 78 CV, 78,25 CV medidos en banco, con centralita reprogramada y escape de competición; caja manual de 5 velocidades). El reglamento técnico de la copa (https://kobemotor.es/motorsport/wp-content/uploads/sites/2/rally/Reglamento-tecnico-rally-2026.pdf, ya con el Toyota Yaris) fija el peso mínimo como el de la ficha de homologación del coche vacío (sin quitar elementos) y una ECU precintada, pero no da la cifra: el peso del seed (860 kg de serie del Aygo 1.0 + 90 de piloto) es una referencia, no un mínimo de reglamento."
+    },
+    {
+      "id": "toyota-gr86-cup",
+      "fabricante": "Toyota",
+      "modelo": "GR86 Cup (GR Cup Spain)",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 234,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Texto aportado por el proyecto (ficha de la Toyota GR Cup Spain): bóxer 2.4 FA24 atmosférico, 234 CV a 7.000 rpm, 250 Nm, propulsión trasera, embrague Sachs, 1.190 kg. La versión más reciente lleva caja secuencial (indicado por el proyecto; la ficha aportada no la detalla): factor de cambio ×1.04. Los 1.190 kg se toman como peso del coche sin piloto (no se indica si es un mínimo)."
+    },
+    {
+      "id": "abarth-695-assetto-corse",
+      "fabricante": "Abarth",
+      "modelo": "695 Assetto Corse",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 210,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Prensa: 695 Assetto Corse con unos 205-210 CV y caja secuencial Sadev (https://www.automoto.it/news/abarth-695-assetto-corse.html). Referencia aproximada, no verificada."
+    },
+    {
+      "id": "alpine-a110-cup",
+      "fabricante": "Alpine",
+      "modelo": "A110 Cup",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 270,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Prensa: 1.8 turbo de 270 CV y caja secuencial de 6 velocidades específica (https://es.motor1.com/news/184928/alpine-a110-cup-competicion-monomarca/). Referencia aproximada, no verificada."
+    },
+    {
+      "id": "caterham-seven-310r",
+      "fabricante": "Caterham",
+      "modelo": "Seven 310R",
+      "cajaCambios": "Manual",
+      "potenciaCV": 154,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Caterham: 152 bhp (~154 CV) (https://www.evo.co.uk/caterham/7/18101/caterham-seven-310r-review-how-does-the-most-powerful-16-fit-in-the-seven-range). Referencia aproximada, no verificada."
+    },
+    {
+      "id": "caterham-seven-340r",
+      "fabricante": "Caterham",
+      "modelo": "Seven 340R",
+      "cajaCambios": "Manual",
+      "potenciaCV": 172,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Caterham: 170 bhp (~172 CV) (https://www.caterhamcars.com/en/news/introducing-the-new-seven-340-for-europe). Referencia aproximada, no verificada."
+    },
+    {
+      "id": "caterham-seven-420r",
+      "fabricante": "Caterham",
+      "modelo": "Seven 420R",
+      "cajaCambios": "Manual",
+      "potenciaCV": 213,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Caterham: 210 bhp (~213 CV) (https://www.autoexpress.co.uk/caterham/7/95186/caterham-seven-420r-2016-review). Referencia aproximada, no verificada."
+    },
+    {
+      "id": "citroen-saxo-vts-8v-trophy",
+      "fabricante": "Citroën",
+      "modelo": "Saxo VTS 8V Trophy",
+      "cajaCambios": "Manual",
+      "potenciaCV": 100,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Copa sobre el Saxo VTS 8V de serie (~98-100 CV, https://zeperfs.com/es/fiche136-citroen-saxo-1-6i-vts.htm); se asume potencia de serie. Referencia aproximada, no verificada."
+    },
+    {
+      "id": "citroen-saxo-vts-16v-cup",
+      "fabricante": "Citroën",
+      "modelo": "Saxo VTS 16V Cup",
+      "cajaCambios": "Manual",
+      "potenciaCV": 120,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Copa sobre el Saxo VTS 16V de serie (~120 CV, https://zeperfs.com/es/fiche137-citroen-saxo-1-6i-vts-16v.htm); se asume potencia de serie. Referencia aproximada, no verificada."
+    },
+    {
+      "id": "ferrari-296-challenge",
+      "fabricante": "Ferrari",
+      "modelo": "296 Challenge",
+      "cajaCambios": "Automática",
+      "tipoCajaAutomatica": "Doble embrague",
+      "potenciaCV": 700,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Ferrari: 700 CV, sin sistema híbrido (https://www.ferrari.com/corse-clienti/296-challenge); caja de doble embrague asumida. Referencia aproximada, no verificada."
+    },
+    {
+      "id": "ferrari-360-challenge",
+      "fabricante": "Ferrari",
+      "modelo": "360 Challenge",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 400,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Ferrari: 400 CV (https://www.ferrari.com/en-EN/auto/360-challenge); caja F1 robotizada asumida (secuencial). Referencia aproximada, no verificada."
+    },
+    {
+      "id": "ferrari-458-challenge",
+      "fabricante": "Ferrari",
+      "modelo": "458 Challenge",
+      "cajaCambios": "Automática",
+      "tipoCajaAutomatica": "Doble embrague",
+      "potenciaCV": 570,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Ferrari: 570 CV a 9.000 rpm (https://www.ferrari.com/en-EN/auto/458-challenge); caja de doble embrague de 7 velocidades asumida. Referencia aproximada, no verificada."
+    },
+    {
+      "id": "ferrari-458-challenge-evo",
+      "fabricante": "Ferrari",
+      "modelo": "458 Challenge Evo",
+      "cajaCambios": "Automática",
+      "tipoCajaAutomatica": "Doble embrague",
+      "potenciaCV": 570,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Igual que el 458 Challenge (570 CV); caja de doble embrague asumida. Referencia aproximada, no verificada."
+    },
+    {
+      "id": "ferrari-488-challenge",
+      "fabricante": "Ferrari",
+      "modelo": "488 Challenge",
+      "cajaCambios": "Automática",
+      "tipoCajaAutomatica": "Doble embrague",
+      "potenciaCV": 670,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Ferrari: 670 CV (https://www.ferrari.com/de-CH/auto/488-challenge); caja de doble embrague asumida. Referencia aproximada, no verificada."
+    },
+    {
+      "id": "ferrari-488-challenge-evo",
+      "fabricante": "Ferrari",
+      "modelo": "488 Challenge Evo",
+      "cajaCambios": "Automática",
+      "tipoCajaAutomatica": "Doble embrague",
+      "potenciaCV": 670,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Igual que el 488 Challenge (670 CV); caja de doble embrague asumida. Referencia aproximada, no verificada."
+    },
+    {
+      "id": "ferrari-f355-challenge",
+      "fabricante": "Ferrari",
+      "modelo": "F355 Challenge",
+      "cajaCambios": "Manual",
+      "potenciaCV": 380,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Ficha: 380 hp, V8 de 3.5 y caja manual de 6 velocidades (https://51gt3.com/en/cardb/details/ferrari-f355-challenge-gtc-2006). Referencia aproximada, no verificada."
+    },
+    {
+      "id": "ferrari-f430-challenge",
+      "fabricante": "Ferrari",
+      "modelo": "F430 Challenge",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 489,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Wikipedia: 483 hp / 360 kW (https://www.wikipedia.org/wiki/Ferrari_F430_Challenge); caja F1 robotizada/secuencial según fuentes. Referencia aproximada, no verificada."
+    },
+    {
+      "id": "lamborghini-gallardo-lp560-4-st",
+      "fabricante": "Lamborghini",
+      "modelo": "Gallardo LP560-4 Super Trofeo",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 560,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Gallardo LP560-4 Super Trofeo, 560 CV asumidos por el nombre del modelo; caja e-gear robotizada (secuencial) asumida. Referencia aproximada, no verificada."
+    },
+    {
+      "id": "lamborghini-gallardo-lp570-4-st",
+      "fabricante": "Lamborghini",
+      "modelo": "Gallardo LP570-4 Super Trofeo",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 570,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Gallardo LP570-4 Super Trofeo, 570 CV asumidos por el nombre del modelo; caja e-gear robotizada (secuencial) asumida. Referencia aproximada, no verificada."
+    },
+    {
+      "id": "lamborghini-huracan-lp620-2-st",
+      "fabricante": "Lamborghini",
+      "modelo": "Huracán LP620-2 Super Trofeo",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 620,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Lamborghini: 620 CV, caja secuencial X-Trac de 6 velocidades (https://lamborghini.com/en-en/motorsport/motorsport-models/huracán-super-trofeo-evo). Referencia aproximada, no verificada."
+    },
+    {
+      "id": "lamborghini-huracan-st-evo",
+      "fabricante": "Lamborghini",
+      "modelo": "Huracán Super Trofeo Evo",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 620,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Lamborghini: 620 CV a 8.250 rpm, caja secuencial X-Trac (https://lamborghini.com/en-en/motorsport/motorsport-models/huracán-super-trofeo-evo). Referencia aproximada, no verificada."
+    },
+    {
+      "id": "lamborghini-huracan-st-evo2",
+      "fabricante": "Lamborghini",
+      "modelo": "Huracán Super Trofeo Evo2",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 620,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Lamborghini: 620 CV, caja secuencial X-Trac de 6 velocidades (https://lamborghini.com/en-en/motorsport/motorsport-models/huracan-super-trofeo-evo2). Referencia aproximada, no verificada."
+    },
+    {
+      "id": "mclaren-artura-trophy",
+      "fabricante": "McLaren",
+      "modelo": "Artura Trophy",
+      "cajaCambios": "Automática",
+      "tipoCajaAutomatica": "Doble embrague",
+      "potenciaCV": 585,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "McLaren: 3.0 V6 sin híbrido, 585 CV (https://carmagazine.co.uk/car-news/first-official-pictures/mclaren/artura-gt4); caja de doble embrague (7 u 8 velocidades según fuentes). Referencia aproximada, no verificada."
+    },
+    {
+      "id": "mclaren-artura-trophy-evo",
+      "fabricante": "McLaren",
+      "modelo": "Artura Trophy Evo",
+      "cajaCambios": "Automática",
+      "tipoCajaAutomatica": "Doble embrague",
+      "potenciaCV": 585,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "McLaren: 585 PS de base (620 PS temporales con push to pass) (https://cars.mclaren.com/en/customer-racing/models/artura-trophy-evo); se usa la base. Referencia aproximada, no verificada."
+    },
+    {
+      "id": "porsche-718-cayman-gt4-clubsport",
+      "fabricante": "Porsche",
+      "modelo": "718 Cayman GT4 Clubsport",
+      "cajaCambios": "Automática",
+      "tipoCajaAutomatica": "Doble embrague",
+      "potenciaCV": 425,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "bop",
+      "fuente": "Porsche: 313 kW (425 PS), PDK de 6 velocidades (https://racing.porsche.com/cars/718-cayman-gt4-clubsport). Referencia aproximada, no verificada."
+    },
+    {
+      "id": "porsche-718-cayman-gt4-rs-clubsport",
+      "fabricante": "Porsche",
+      "modelo": "718 Cayman GT4 RS Clubsport",
+      "cajaCambios": "Automática",
+      "tipoCajaAutomatica": "Doble embrague",
+      "potenciaCV": 500,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "bop",
+      "fuente": "Porsche: 368 kW (500 PS), PDK de 7 velocidades (https://racing.porsche.com/en-GB/cars/718-cayman-gt4-rs-clubsport). Referencia aproximada, no verificada."
+    },
+    {
+      "id": "porsche-911-cup-993",
+      "fabricante": "Porsche",
+      "modelo": "911 Cup (993)",
+      "cajaCambios": "Manual",
+      "potenciaCV": 315,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Rango 310-315 PS (https://www.carwhere.com/porsche/racing/911-gt3-cup); caja manual asumida. Referencia aproximada, no verificada."
+    },
+    {
+      "id": "porsche-911-gt3-cup-991-1",
+      "fabricante": "Porsche",
+      "modelo": "911 GT3 Cup (991.1)",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 460,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "460 PS, primera Cup con levas (https://www.carwhere.com/porsche/racing/911-gt3-cup); caja secuencial. Referencia aproximada, no verificada."
+    },
+    {
+      "id": "porsche-911-gt3-cup-991-2",
+      "fabricante": "Porsche",
+      "modelo": "911 GT3 Cup (991.2)",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 485,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "485 PS (https://www.carwhere.com/porsche/racing/911-gt3-cup); caja secuencial. Referencia aproximada, no verificada."
+    },
+    {
+      "id": "porsche-911-gt3-cup-992-1",
+      "fabricante": "Porsche",
+      "modelo": "911 GT3 Cup (992.1)",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 510,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Porsche: 375 kW (510 PS), secuencial de 6 velocidades (https://racing.porsche.com/en-GB/cars/911-gt3-cup-2021). Referencia aproximada, no verificada."
+    },
+    {
+      "id": "porsche-911-gt3-cup-996",
+      "fabricante": "Porsche",
+      "modelo": "911 GT3 Cup (996)",
+      "cajaCambios": "Manual",
+      "potenciaCV": 380,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Rango 360-390 PS (https://www.carwhere.com/porsche/racing/911-gt3-cup); caja manual asumida. Referencia aproximada, no verificada."
+    },
+    {
+      "id": "porsche-911-gt3-cup-997-1",
+      "fabricante": "Porsche",
+      "modelo": "911 GT3 Cup (997.1)",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 410,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Rango 400-450 PS (https://www.carwhere.com/porsche/racing/911-gt3-cup); se toma la parte baja para la 997.1; caja secuencial asumida. Referencia aproximada, no verificada."
+    },
+    {
+      "id": "porsche-911-gt3-cup-997-2",
+      "fabricante": "Porsche",
+      "modelo": "911 GT3 Cup (997.2)",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 450,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Rango 400-450 PS (https://www.carwhere.com/porsche/racing/911-gt3-cup); se toma la parte alta para la 997.2; caja secuencial asumida. Referencia aproximada, no verificada."
+    },
+    {
+      "id": "radical-sr3",
+      "fabricante": "Radical",
+      "modelo": "SR3 XXR 1500",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 235,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Radical: 232 bhp (~235 CV) y caja secuencial de 6 velocidades (https://racer.com/2022/12/20/new-radical-sr3-xxr-offers-more-power-and-precision/). Referencia aproximada, no verificada."
+    },
+    {
+      "id": "radical-sr10",
+      "fabricante": "Radical",
+      "modelo": "SR10 XXR",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 431,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Radical: 425 bhp (431 PS), Hewland secuencial de 6 velocidades (https://www.evo.co.uk/radical/205648/radical-sr10-xxr-revealed-as-574bhpton-track-weapon). Referencia aproximada, no verificada."
+    },
+    {
+      "id": "renault-clio-v6-trophy",
+      "fabricante": "Renault",
+      "modelo": "Clio V6 Trophy",
+      "cajaCambios": "Manual",
+      "potenciaCV": 285,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Prensa: Clio V6 Trophy de 285 PS (https://en.wikipedia.com/wiki/Renault_Clio_V6); caja manual asumida. Referencia aproximada, no verificada."
+    },
+    {
+      "id": "renault-megane-trophy-ii-v6",
+      "fabricante": "Renault",
+      "modelo": "Mégane Trophy II V6",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 330,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Prensa: Mégane Trophy V6 3.5 de 330 PS con Sadev secuencial de 6 velocidades (https://wikipedia.com/wiki/Megane_Renault_Sport). Referencia aproximada, no verificada."
+    },
+    {
+      "id": "renault-megane-trophy-iii-v6",
+      "fabricante": "Renault",
+      "modelo": "Mégane Trophy III V6",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 360,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Prensa: 360 PS para la serie siguiente (https://wikipedia.com/wiki/Megane_Renault_Sport); caja secuencial asumida. Referencia aproximada, no verificada."
+    },
+    {
+      "id": "renault-sport-rs01",
+      "fabricante": "Renault",
+      "modelo": "Sport R.S.01",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 500,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Renault: ~500 CV (493-550 según fuentes), Sadev secuencial de 7 velocidades (https://carmagazine.co.uk/car-news/first-official-pictures/renault/renaultsport-rs-01-first-pictures-renaults-new-2014-racer-revealed). Referencia aproximada, no verificada."
+    },
+    {
+      "id": "renault-sport-spider-trophy",
+      "fabricante": "Renault",
+      "modelo": "Sport Spider Trophy",
+      "cajaCambios": "Manual",
+      "potenciaCV": 150,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Renault Sport Spider de 2.0 de ~150 CV; se asume la potencia de serie (sin fuente en esta búsqueda). Referencia aproximada, no verificada."
+    },
+    {
+      "id": "seat-ibiza-sc-trophy",
+      "fabricante": "SEAT",
+      "modelo": "Ibiza SC Trophy 1.4 TSI",
+      "cajaCambios": "Automática",
+      "tipoCajaAutomatica": "Doble embrague",
+      "potenciaCV": 200,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Prensa: entre 180 y 200 CV con DSG de 7 velocidades (https://www.autoexpress.co.uk/seat/ibiza/63876/seat-ibiza-sc-trophy); se toma 200 CV. Referencia aproximada, no verificada."
+    },
+    {
+      "id": "seat-leon-cup-racer-mk3",
+      "fabricante": "SEAT",
+      "modelo": "León Cup Racer MK3",
+      "cajaCambios": "Automática",
+      "tipoCajaAutomatica": "Doble embrague",
+      "potenciaCV": 330,
+      "pesoMinimoKg": null,
+      "tipoLimitacion": "copa",
+      "fuente": "Prensa: 330 CV con DSG (https://www.motor.es/noticias/seat-leon-cup-racer-2016-201625941.html). Referencia aproximada, no verificada."
+    }
+  ]
+}

@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom';
 import Nav from '../components/Nav';
 import { classColor } from '../ftr/classes';
 import { deleteFicha, loadFichas } from '../ftr/storage';
+import { formatFtr } from '../ftr/formula';
 
-const FILTERS = [['all', 'Todas'], [1, 'Clase 1'], [2, 'Clase 2'], [3, 'Clase 3'], [4, 'Clase 4'], [5, 'Clase 5']];
+const FILTERS = [['all', 'Todas'], [1, 'Clase 1'], [2, 'Clase 2'], [3, 'Clase 3'], [4, 'Clase 4'], [5, 'Clase 5'], [6, 'Clase 6']];
 
 function EyeIcon() {
   return (
@@ -95,9 +96,9 @@ export default function MyFichas() {
               <tbody>
                 {items.map((f) => (
                   <tr key={f.id}>
-                    <td style={{ fontWeight: 600, color: 'var(--ink)' }}>{f.fabricante} {f.modelo}</td>
-                    <td><span className="chip" style={{ background: classColor(f.clase), color: '#fff', fontSize: 12, padding: '4px 12px' }}>Clase {f.clase}</span></td>
-                    <td className="mono" style={{ fontWeight: 600 }}>{Number(f.ftr).toFixed(1)}</td>
+                    <td style={{ fontWeight: 600, color: 'var(--ink)', minWidth: 220 }}>{f.fabricante} {f.modelo}</td>
+                    <td><span className="chip" style={{ background: classColor(f.clase), color: '#fff', fontSize: 12, padding: '4px 12px', whiteSpace: 'nowrap' }}>Clase {f.clase}</span></td>
+                    <td className="mono" style={{ fontWeight: 600 }}>{formatFtr(f.ftr)}</td>
                     <td style={{ color: 'var(--muted)', whiteSpace: 'nowrap' }}>{f.creada}</td>
                     <td style={{ color: 'var(--muted)', whiteSpace: 'nowrap' }}>{f.modificada}</td>
                     <td className="mono" style={{ color: 'var(--muted)', fontSize: 13, whiteSpace: 'nowrap' }}>{f.id}</td>

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Nav from '../components/Nav';
 import { CLASSES } from '../ftr/classes';
 import { seedsByClase } from '../ftr/seeds';
+import { formatFtr } from '../ftr/formula';
 
 function rangeLabel(c) {
   if (c.ftrMax === Infinity) return `FTR ≥ ${c.ftrMin}`;
@@ -11,14 +12,31 @@ function rangeLabel(c) {
 
 // Datos de la ficha para abrir /nueva-ficha ya rellenada con el coche de ejemplo.
 function prefillFrom(car) {
+  if (car.bopId) {
+    return {
+      tipoModelo: 'competicion',
+      bopId: car.bopId,
+      fabricante: car.fabricante,
+      modelo: car.modelo,
+      peso: car.peso,
+      descripcion: 'Ejemplo de la página de clases. La potencia la fija el catálogo (referencia, no verificada).',
+    };
+  }
   return {
+    tipoModelo: 'calle',
     fabricante: car.fabricante,
     modelo: car.modelo,
-    potenciaCV: car.potenciaCVReferencia,
+    cilindrada: car.cilindrada,
+    admision: car.admision,
+    combustible: car.combustible,
+    diametro: car.diametro,
+    cilindros: String(car.cilindros),
+    valvulas: String(car.valvulas),
+    motorOriginal: car.motorOriginal,
     peso: car.peso,
     cajaCambios: car.cajaCambios,
     ...(car.tipoCajaAutomatica ? { tipoCajaAutomatica: car.tipoCajaAutomatica } : {}),
-    descripcion: 'Ejemplo de la página de clases. La potencia es una referencia, no una potencia verificada.',
+    descripcion: 'Ejemplo de la página de clases. La potencia se estima con los datos del motor.',
   };
 }
 
@@ -30,11 +48,11 @@ export default function Classes() {
       <Nav />
       <div className="container">
         <div style={{ marginBottom: 36, maxWidth: 720 }}>
-          <div style={{ color: 'var(--muted)', fontSize: 14, fontWeight: 600, marginBottom: 6 }}>Un índice, cinco clases</div>
-          <h1 style={{ margin: 0, fontSize: 32, fontWeight: 800, color: 'var(--ink)' }}>Las 5 clases FTR</h1>
+          <div style={{ color: 'var(--muted)', fontSize: 14, fontWeight: 600, marginBottom: 6 }}>Un índice, seis clases</div>
+          <h1 style={{ margin: 0, fontSize: 32, fontWeight: 800, color: 'var(--ink)' }}>Las 6 clases FTR</h1>
           <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 15, lineHeight: 1.6 }}>
             De mayor a menor rendimiento (FTR más alto = más rápido), independientemente del tipo de motor.
-            Los coches de cada fila son ejemplos reales, calculados con la fórmula vigente — no una
+            Los coches de cada fila son ejemplos reales, calculados con la versión vigente — no una
             lista cerrada ni definitiva. Pulsa uno para abrirlo como ficha nueva con sus datos.
           </p>
         </div>
@@ -69,7 +87,7 @@ export default function Classes() {
                     style={{ background: '#fff', border: '1.5px solid var(--line)', color: 'var(--ink)', fontWeight: 500, textDecoration: 'none' }}
                   >
                     {car.fabricante} {car.modelo}
-                    <span className="mono" style={{ color: 'var(--muted)', fontWeight: 600, marginLeft: 8 }}>{car.ftr.toFixed(1)}</span>
+                    <span className="mono" style={{ color: 'var(--muted)', fontWeight: 600, marginLeft: 8 }}>{formatFtr(car.ftr)}</span>
                   </Link>
                 ))}
               </div>
@@ -95,10 +113,7 @@ export default function Classes() {
         </div>
 
         <p style={{ textAlign: 'center', color: 'var(--muted)', fontSize: 12, marginTop: 20, lineHeight: 1.5 }}>
-          Fórmula experimental v0.2.1, no homologada. La potencia de los ejemplos es una referencia de
-          catálogo, copa o BoP, no una potencia verificada. Ver{' '}
-          <span className="mono" style={{ whiteSpace: 'nowrap' }}>docs/02-formula-y-ficha.md</span> y{' '}
-          <span className="mono" style={{ whiteSpace: 'nowrap' }}>docs/04-clases.json</span>.
+          Fórmula experimental v0.2.2, no homologada. Las potencias son de referencia y no están verificadas.
         </p>
       </div>
     </div>

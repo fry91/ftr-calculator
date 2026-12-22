@@ -1,6 +1,6 @@
 import { CLASSES } from '../ftr/classes';
 
-// Reusable 5-class gauge: colored bar + marker at `pct` (0-100) + optional
+// Reusable class gauge (one segment per class): colored bar + marker at `pct` (0-100) + optional
 // "distance to next/previous class" messages. `theme` switches text colors
 // for use on a dark (navy) or light (paper) background.
 export default function ClassGauge({ pct, clase, upNeeded, downNeeded, theme = 'dark' }) {
@@ -30,12 +30,12 @@ export default function ClassGauge({ pct, clase, upNeeded, downNeeded, theme = '
       </div>
       {upNeeded != null && (
         <div style={{ marginTop: 12, fontSize: 12, color: msgColor, lineHeight: 1.4 }}>
-          ↑ Sube el FTR {upNeeded.toFixed(1)} puntos para subir a Clase {clase - 1}
+          ↑ Sube el FTR {upNeeded} {upNeeded === 1 ? 'punto' : 'puntos'} para subir a Clase {clase - 1}
         </div>
       )}
       {downNeeded != null && (
         <div style={{ marginTop: 6, fontSize: 12, color: msgColor, lineHeight: 1.4 }}>
-          ↓ Baja el FTR {downNeeded.toFixed(1)} puntos para bajar a Clase {clase + 1}
+          ↓ Baja el FTR {downNeeded} {downNeeded === 1 ? 'punto' : 'puntos'} para bajar a Clase {clase + 1}
         </div>
       )}
     </div>

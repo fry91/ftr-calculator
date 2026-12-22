@@ -1,0 +1,48 @@
+{
+  "version": "0.1",
+  "nota": "Ajustes técnicos por modelo, aplicados SOLO por el administrador o el comisario técnico (el usuario no puede editarlos). Multiplican la potencia del modelo: la estimada por hardware en los coches derivados de calle o libremente modificados (para corregir los modelos en los que el hardware no explica la potencia real, o aplicar un resultado de banco) y la del catálogo (ftr-bop.json) en los modelos de competición cuyo rendimiento real no queda recogido por su relación potencia/peso (aerodinámica, neumáticos, entrega de potencia). 'clave' es 'fabricante-modelo' en minúsculas, sin tildes y con guiones; se compara con lo que escribe el usuario.",
+  "ajustes": [
+    {
+      "clave": "bmw-m3-e36-3-2",
+      "fabricante": "BMW",
+      "modelo": "M3 E36 3.2",
+      "factor": 1.28,
+      "motivo": "La estimación por hardware (≈251 CV) se queda corta frente a los 321 CV de referencia de serie."
+    },
+    {
+      "clave": "bmw-m3-e36-2-8",
+      "fabricante": "BMW",
+      "modelo": "M3 E36 2.8",
+      "factor": 0.88,
+      "motivo": "La estimación por hardware (≈219 CV) supera los 193 CV de referencia."
+    },
+    {
+      "clave": "vortex-scirocco-silhouette-gc10",
+      "fabricante": "Vortex",
+      "modelo": "Scirocco Silhouette GC10",
+      "factor": 0.78,
+      "motivo": "Con 350 CV y poco peso su relación potencia/peso supera a la de un TCR, pero en pista rinde algo menos: se ajusta para situarlo justo por debajo de los TCR (Clase 2)."
+    },
+    {
+      "clave": "renault-megane-coupe-copa",
+      "fabricante": "Renault",
+      "modelo": "Mégane Coupé Copa",
+      "factor": 0.95,
+      "motivo": "Los 180 CV («rozaba los 180») y el peso («menos de 940 kg») son las cifras más optimistas de la prensa, no medidas: se ajusta a la baja para situarlo en la Clase 4."
+    },
+    {
+      "clave": "bmw-325i-e36-trofeo-325-emotions",
+      "fabricante": "BMW",
+      "modelo": "325i E36 Trofeo 325 Emotions",
+      "factor": 0.85,
+      "motivo": "Es un 325i de calle con kit monomarca de contención de costes: sus 192 CV y 1330 kg son los de serie. Se penaliza para que quede por debajo de los M3 E36, que tienen más motor."
+    },
+    {
+      "clave": "toyota-gr86-cup-gr-cup-spain",
+      "fabricante": "Toyota",
+      "modelo": "GR86 Cup (GR Cup Spain)",
+      "factor": 1.03,
+      "motivo": "La versión más reciente es la más completa de su clase (caja secuencial, chasis y frenos de competición) y rinde algo más de lo que dice su relación potencia/peso: se ajusta al alza para situarla por delante de los Clio Cup."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": "0.1",
+  "nota": "Cilindradas del motor de origen por modelo. Si la cilindrada de la ficha se aleja de todas las listadas (más de un 3 %), el motor NO es el de origen: se considera libremente modificado y se penaliza, aunque el usuario marque 'Sí'. Lo mantiene el administrador o el comisario técnico; el usuario no puede editarlo. 'clave' es 'fabricante-modelo' normalizado (minúsculas, sin tildes, con guiones) y se compara como prefijo del nombre que escribe el usuario: 'hyundai-accent-copa' cubre 'Accent Copa', 'Accent Copa 1.6', etc. Los modelos que no estén aquí se rigen por lo que declare el usuario.",
+  "toleranciaPct": 3,
+  "modelos": [
+    {
+      "clave": "hyundai-accent-copa",
+      "fabricante": "Hyundai",
+      "modelo": "Accent Copa",
+      "cilindradasCc": [1495, 1599],
+      "nota": "Fase 1: 1.5 (1495 cc). Fase 2: 1.6 (1599 cc). Cualquier otra cilindrada (p. ej. 2000 cc) es un motor distinto del de origen."
+    }
+  ]
+}

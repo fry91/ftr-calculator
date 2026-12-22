@@ -12,7 +12,8 @@
   --clase-2: #E8590C;
   --clase-3: #1D9A6C;
   --clase-4: #2E86AB;
-  --clase-5: #64748B;
+  --clase-5: #7C5CBF;
+  --clase-6: #64748B;
 }
 
 * { box-sizing: border-box; }
@@ -152,7 +153,7 @@ table.ftr-table { width: 100%; border-collapse: collapse; }
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: .04em;
-  padding: 0 16px 12px;
+  padding: 18px 16px 12px;
   border-bottom: 1px solid var(--line);
   white-space: nowrap;
 }

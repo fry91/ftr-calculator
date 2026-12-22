@@ -18,6 +18,6 @@ function hash4(input) {
 
 export function generateFtrId(ficha) {
   const year = new Date().getFullYear();
-  const seed = `${ficha.fabricante}|${ficha.modelo}|${ficha.peso}|${ficha.potenciaCV}|${Date.now()}|${Math.random()}`;
+  const seed = `${ficha.fabricante}|${ficha.modelo}|${ficha.peso}|${ficha.cilindrada || ficha.bopId}|${Date.now()}|${Math.random()}`;
   return `FTR-${year}-${hash4(seed)}`;
 }

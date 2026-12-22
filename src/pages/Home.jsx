@@ -5,9 +5,9 @@ import { CLASSES } from '../ftr/classes';
 const CURRENT_YEAR = new Date().getFullYear();
 
 const STEPS = [
-  { n: '01', title: 'Introduce los datos', body: 'Potencia en CV, peso en orden de marcha con piloto y tipo de cambio.' },
-  { n: '02', title: 'Calculamos tu FTR', body: 'Misma fórmula para todos: relación potencia/peso con un factor por tipo de cambio.' },
-  { n: '03', title: 'Te asignamos una clase', body: 'De la 1 a la 5, por rendimiento real, no por la etiqueta de hoy.' },
+  { n: '01', title: 'Introduce los datos', body: 'Datos del motor (o el modelo de copa/BoP), peso con piloto y tipo de cambio.' },
+  { n: '02', title: 'Calculamos tu FTR', body: 'El mismo criterio para todos los coches, de calle o de competición.' },
+  { n: '03', title: 'Te asignamos una clase', body: 'De la 1 a la 6, por rendimiento real, no por la etiqueta de hoy.' },
   { n: '04', title: 'Exporta tu ficha', body: 'PDF con ID único, fecha y FTR, lista para comisarios técnicos.' },
 ];
 
@@ -32,7 +32,7 @@ export default function Home() {
         </p>
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', justifyContent: 'center', marginTop: 8 }}>
           <Link to="/nueva-ficha" className="btn btn-primary">Crear mi ficha FTR</Link>
-          <Link to="/clases" className="btn btn-secondary">Ver las 5 clases</Link>
+          <Link to="/clases" className="btn btn-secondary">Ver las 6 clases</Link>
         </div>
       </section>
 
@@ -52,10 +52,10 @@ export default function Home() {
       <section id="clases" style={{ background: 'var(--navy)', padding: '80px 32px' }}>
         <div style={{ maxWidth: 1180, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
-            <h2 style={{ fontSize: 28, fontWeight: 700, margin: '0 0 10px', color: '#fff' }}>Un índice, cinco clases</h2>
+            <h2 style={{ fontSize: 28, fontWeight: 700, margin: '0 0 10px', color: '#fff' }}>Un índice, seis clases</h2>
             <p style={{ margin: 0, color: '#A9B0C3', fontSize: 15 }}>De mayor a menor rendimiento, independientemente del tipo de motor</p>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0,1fr))', gap: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, minmax(0,1fr))', gap: 12 }}>
             {CLASSES.map((c) => (
               <div key={c.clase}>
                 <div style={{ height: 10, borderRadius: 999, background: c.color }} />
@@ -67,17 +67,19 @@ export default function Home() {
             ))}
           </div>
           <p style={{ textAlign: 'center', color: '#7C84A0', fontSize: 13, margin: '32px 0 0' }}>
-            FTR más alto = coche más rápido. Fórmula experimental v0.2.1, pendiente de validación real.
+            FTR más alto = coche más rápido. Fórmula experimental v0.2.2, pendiente de validación real.
           </p>
         </div>
       </section>
 
-      <footer style={{
-        padding: '40px 56px', borderTop: '1px solid var(--line)', display: 'flex',
-        justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, color: 'var(--muted)', fontSize: 13,
-      }}>
-        <span style={{ maxWidth: 520 }}>FTR — prueba de concepto sin backend. Los datos de tu ficha se guardan solo en este navegador.</span>
-        <span>Clasificación {CURRENT_YEAR} · rallycrono.com</span>
+      <footer style={{ borderTop: '1px solid var(--line)' }}>
+        <div style={{
+          maxWidth: 1180, margin: '0 auto', padding: '40px 32px', display: 'flex',
+          justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, color: 'var(--muted)', fontSize: 13,
+        }}>
+          <span style={{ maxWidth: 520 }}>FTR — prueba de concepto sin backend. Los datos de tu ficha se guardan solo en este navegador.</span>
+          <span>Clasificación {CURRENT_YEAR} · rallycrono.com</span>
+        </div>
       </footer>
     </div>
   );

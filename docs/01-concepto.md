@@ -48,9 +48,9 @@ El FTR busca:
 |---|---|
 | Nombre | **FTR** = Ficha Técnica de Rendimiento |
 | Sentido del índice | **FTR más alto = coche más rápido** (v0.2.1: relación potencia/peso). Antes era al revés, como el Pf de la FIA |
-| Numeración de clases | **Clase 1 = la más rápida** (FTR más alto), Clase 5 = la más lenta. Invertido respecto a la primera decisión: Clase 1 es ahora la cúspide, como el "Grupo 1"/categoría reina en muchos campeonatos |
-| Número de clases | 5 clases, definidas desde cero con el nuevo índice (no atadas a la distribución actual por cilindrada) |
-| Potencia | **Se declara** (v0.2.1), en CV métricos y con un protocolo común. Antes se derivaba de cilindrada + admisión + turbo |
+| Numeración de clases | **Clase 1 = la más rápida** (FTR más alto), Clase 6 = la más lenta (v0.2.2; antes había cinco). Invertido respecto a la primera decisión: Clase 1 es ahora la cúspide, como el "Grupo 1"/categoría reina en muchos campeonatos |
+| Número de clases | 6 clases desde la v0.2.2 (la Clase 4 de la v0.2.1 se partió en 150–177 y 120–150), definidas desde cero con el nuevo índice (no atadas a la distribución actual por cilindrada) |
+| Potencia | **No se declara.** Modelos de competición (copa, trofeo o BoP): la fija un catálogo mantenido por la organización (potencia y, si procede, peso mínimo). Derivados de calle o libremente modificados: se estima con datos verificables del motor (cilindrada, admisión, inductor del turbo, cilindros, válvulas) y se penaliza la modificación (margen con turbo, motor no original) para premiar la originalidad. Sin banco de potencia, declararla invita a quitársela |
 | Peso | En orden de marcha + piloto (como la FIA) |
 | Tracción | Se incluye como parámetro (2WD vs 4WD) |
 | Nivel de detalle de la ficha | Mínimo: solo los parámetros imprescindibles para la fórmula (ver `02-formula-y-ficha.md`) |

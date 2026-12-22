@@ -1,5 +1,7 @@
 import { jsPDF } from 'jspdf';
-import { factorCambio, VERSION } from './formula';
+import { formatFtr, VERSION } from './formula';
+
+const ADMISION_LABEL = { NA: 'Atmosférico', Turbo: 'Turbo', Compresor: 'Compresor' };
 
 // Ficha técnica en PDF, inspirada en el formato de la ficha técnica del
 // Performance Factor de la FIA (ver docs/fuentes/FIA-PF-technical-sheet.html del
@@ -32,27 +34,44 @@ function buildSections(ficha) {
     ],
   });
 
+  const esCatalogo = ficha.fuentePotencia === 'catalogo';
+
   sections.push({
     title: '2. POTENCIA Y PESO',
     rows: [
-      ['Potencia', `${ficha.potenciaCV} CV`],
-      ['Peso en orden de marcha + piloto', `${ficha.peso} kg`],
+      ['Tipo de modelo', esCatalogo ? 'Competición: conforme a la copa (BoP)' : 'Derivado de calle / libremente modificado'],
+      [esCatalogo ? 'Potencia (fijada por el reglamento de la copa)' : 'Potencia estimada', `${esCatalogo ? '' : 'aprox. '}${esCatalogo ? ficha.potenciaCV : Math.round(ficha.potenciaCV)} CV`],
+      ['Peso en orden de marcha + piloto', `${ficha.pesoEfectivo ?? ficha.peso} kg`],
     ],
   });
 
+  if (!esCatalogo) {
+    const motorRows = [
+      ['Cilindrada', `${ficha.cilindrada} cm³`],
+      ['Tipo de admisión', ADMISION_LABEL[ficha.admision] ?? ficha.admision],
+    ];
+    if (ficha.admision === 'Turbo') motorRows.push(['Tipo de combustible', ficha.combustible]);
+    if (ficha.diametro && ficha.admision !== 'NA' && ficha.combustible !== 'Diésel') {
+      motorRows.push(['Diámetro inductor carcasa del compresor', `${ficha.diametro} mm`]);
+    }
+    motorRows.push(['Número de cilindros', String(ficha.cilindros)]);
+    motorRows.push(['Válvulas por cilindro', String(ficha.valvulas)]);
+    motorRows.push(['Motor de origen de fábrica', ficha.motorOriginal === 'No' ? 'No' : 'Sí']);
+    sections.push({ title: '3. MOTOR', rows: motorRows });
+  }
+
   sections.push({
-    title: '3. TRANSMISIÓN',
+    title: esCatalogo ? '3. TRANSMISIÓN' : '4. TRANSMISIÓN',
     rows: [
       ['Caja de cambios', ficha.cajaCambios],
       ...(ficha.cajaCambios === 'Automática' ? [['Tipo de automática', ficha.tipoCajaAutomatica]] : []),
-      ['Factor de cambio', `×${factorCambio(ficha.cajaCambios, ficha.tipoCajaAutomatica)}`],
     ],
   });
 
   sections.push({
-    title: '4. ÍNDICE Y CLASIFICACIÓN',
+    title: esCatalogo ? '4. ÍNDICE Y CLASIFICACIÓN' : '5. ÍNDICE Y CLASIFICACIÓN',
     rows: [
-      ['FTR calculado (más alto = más rápido)', Number(ficha.ftr).toFixed(1)],
+      ['FTR calculado (más alto = más rápido)', formatFtr(ficha.ftr)],
       ['Clase asignada', `Clase ${ficha.clase}`],
       ['Versión de la fórmula', `v${VERSION} (experimental)`],
     ],
@@ -112,7 +131,7 @@ function newPage(doc, ficha, { first }) {
     doc.text(ficha.id, pageWidth - MARGIN_X, 14, { align: 'right' });
     doc.setFont('courier', 'normal');
     doc.setFontSize(18);
-    doc.text(`FTR = ${Number(ficha.ftr).toFixed(1)}`, pageWidth - MARGIN_X, 24, { align: 'right' });
+    doc.text(`FTR = ${formatFtr(ficha.ftr)}`, pageWidth - MARGIN_X, 24, { align: 'right' });
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9);
     doc.text(`Clase ${ficha.clase}`, pageWidth - MARGIN_X, 31, { align: 'right' });
@@ -124,18 +143,20 @@ function newPage(doc, ficha, { first }) {
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9);
-    doc.text(
+    const bannerLines = doc.splitTextToSize(
       'DOCUMENTO DE DEMOSTRACIÓN — PRUEBA DE CONCEPTO. SIN VALIDEZ OFICIAL NI VALOR LEGAL ANTE NINGÚN COMISARIO TÉCNICO.',
-      pageWidth / 2, bannerY + bannerHeight / 2 + 3,
-      { align: 'center' },
+      pageWidth - MARGIN_X * 2 - 8,
     );
+    doc.text(bannerLines, pageWidth / 2, bannerY + bannerHeight / 2 + 3 - (bannerLines.length - 1) * 2.2, {
+      align: 'center', lineHeightFactor: 1.2,
+    });
     return bannerY + bannerHeight + 10;
   }
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);
   doc.setTextColor(...DEMO_RED);
-  doc.text(`${ficha.id} · FTR ${Number(ficha.ftr).toFixed(1)} · Clase ${ficha.clase} (continuación)`, MARGIN_X, 14);
+  doc.text(`${ficha.id} · FTR ${formatFtr(ficha.ftr)} · Clase ${ficha.clase} (continuación)`, MARGIN_X, 14);
   doc.setDrawColor(...LINE);
   doc.line(MARGIN_X, 18, pageWidth - MARGIN_X, 18);
   return 26;

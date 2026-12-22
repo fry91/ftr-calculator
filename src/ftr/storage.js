@@ -1,14 +1,23 @@
 import { generateFtrId } from './id';
 
-// v2: fichas de la fórmula v0.2.1 (con potencia). Las de 'ftr.fichas.v1' no se
-// leen ni se borran: no tienen potencia, así que no se pueden recalcular.
-const STORAGE_KEY = 'ftr.fichas.v2';
+// v4: 'origenPotencia' pasa a 'tipoModelo' (calle | competición). La potencia no
+// se declara (catálogo de competición o estimación por hardware).
+// Las fichas de 'ftr.fichas.v1' a 'v3' no se leen ni se borran.
+const STORAGE_KEY = 'ftr.fichas.v4';
 
 export function defaultFichaInput() {
   return {
+    tipoModelo: 'calle', // 'calle' (derivado de calle / libremente modificado) | 'competicion' (copa, trofeo o BoP)
+    bopId: '',
     fabricante: '',
     modelo: '',
-    potenciaCV: '',
+    cilindrada: '',
+    admision: 'NA',
+    combustible: 'Gasolina',
+    diametro: '',
+    cilindros: '4',
+    valvulas: '4',
+    motorOriginal: 'Si',
     peso: '',
     cajaCambios: 'Manual',
     tipoCajaAutomatica: 'Doble embrague',
@@ -37,14 +46,13 @@ export function getFicha(id) {
   return loadFichas().find((f) => f.id === id) ?? null;
 }
 
-export function createFicha(input, { ftr, clase }) {
+export function createFicha(input, derived) {
   const fichas = loadFichas();
   const now = todayStr();
   const ficha = {
     ...input,
+    ...derived,
     id: generateFtrId(input),
-    ftr,
-    clase,
     creada: now,
     modificada: now,
   };
@@ -53,15 +61,14 @@ export function createFicha(input, { ftr, clase }) {
   return ficha;
 }
 
-export function updateFicha(id, input, { ftr, clase }) {
+export function updateFicha(id, input, derived) {
   const fichas = loadFichas();
   const idx = fichas.findIndex((f) => f.id === id);
   if (idx === -1) return null;
   const updated = {
     ...fichas[idx],
     ...input,
-    ftr,
-    clase,
+    ...derived,
     modificada: todayStr(),
   };
   fichas[idx] = updated;
