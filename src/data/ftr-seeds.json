@@ -1,6 +1,6 @@
 {
   "version": "0.3-bop-catalogo",
-  "nota": "61 vehículos de muestra. Los que llevan 'bopId' son coches de copa, trofeo o BoP: su potencia y su caja salen de src/data/ftr-bop.json. Los demás son derivados de calle o libremente modificados: su potencia se estima con los datos del motor y 'potenciaCVReferencia' es solo la referencia con la que se calibra y se contrasta ese estimador. No se guardan FTR ni clases; se recalculan.",
+  "nota": "55 vehículos de muestra. Los que llevan 'bopId' son coches de copa, trofeo o BoP: su potencia y su caja salen de src/data/ftr-bop.json. Los demás son derivados de calle o libremente modificados: su potencia se estima con los datos del motor y 'potenciaCVReferencia' es solo la referencia con la que se calibra y se contrasta ese estimador. No se guardan FTR ni clases; se recalculan.",
   "coches": [
     {
       "fabricante": "Citroën",
@@ -930,21 +930,23 @@
       "bopId": "renault-sport-rs01"
     },
     {
-      "fabricante": "Renault",
-      "modelo": "Sport Spider Trophy",
-      "cilindrada": 1998,
-      "peso": 944,
+      "fabricante": "Nissan",
+      "modelo": "350 Z",
+      "cilindrada": 3500,
+      "peso": 1380,
       "traccion": "RWD",
+      "cajaCambios": "Manual",
       "admision": "NA",
       "combustible": "Gasolina",
       "diametro": "",
       "motorOriginal": "Si",
-      "carroceria": "GT",
-      "posicionMotor": "Central",
-      "cilindros": 4,
+      "carroceria": "Turismo",
+      "posicionMotor": "Delantero",
+      "cilindros": 6,
       "valvulas": 4,
       "origen": "manual-2026",
-      "bopId": "renault-sport-spider-trophy"
+      "potenciaCVReferencia": 274,
+      "potenciaEstadoReferencia": "estimacion"
     }
   ]
 }

@@ -18,8 +18,6 @@ const SECTION_LABEL = {
   textTransform: "uppercase",
   letterSpacing: ".05em",
 };
-const ROW = { display: "grid", gridTemplateColumns: "repeat(2, minmax(0,1fr))", gap: 18 };
-
 export default function NewFicha() {
   const { id } = useParams();
   const isEdit = Boolean(id);
@@ -135,7 +133,7 @@ export default function NewFicha() {
           >
             <div style={SECTION_LABEL}>Tipo de modelo</div>
 
-            <div style={ROW}>
+            <div className="ftr-row">
               <div className="field">
                 <label>
                   ¿Derivado de calle o de competición?{" "}
@@ -172,7 +170,7 @@ export default function NewFicha() {
 
             <div style={SECTION_LABEL}>Identificación</div>
 
-            <div style={ROW}>
+            <div className="ftr-row">
               <div className="field">
                 <label>
                   Fabricante{" "}
@@ -213,7 +211,7 @@ export default function NewFicha() {
               <>
                 <div style={SECTION_LABEL}>Motor</div>
 
-                <div style={ROW}>
+                <div className="ftr-row">
                   <div className="field">
                     <label>
                       Cilindrada (cc) <HelpIcon text="Cilindrada real del motor, según ficha de homologación." />
@@ -234,7 +232,7 @@ export default function NewFicha() {
                 </div>
 
                 {(showCombustible || showDiametro) && (
-                  <div style={ROW}>
+                  <div className="ftr-row">
                     {showCombustible && (
                       <div className="field">
                         <label>
@@ -266,7 +264,7 @@ export default function NewFicha() {
                   </div>
                 )}
 
-                <div style={ROW}>
+                <div className="ftr-row">
                   <div className="field">
                     <label>
                       Número de cilindros <HelpIcon text="Según la ficha de homologación del motor." />
@@ -294,7 +292,7 @@ export default function NewFicha() {
                   </div>
                 </div>
 
-                <div style={ROW}>
+                <div className="ftr-row">
                   <div className="field">
                     <label>
                       Motor de origen de fábrica{" "}
@@ -342,7 +340,7 @@ export default function NewFicha() {
 
             <div style={SECTION_LABEL}>Peso{esCatalogo ? "" : " y transmisión"}</div>
 
-            <div style={ROW}>
+            <div className="ftr-row">
               <div className="field">
                 <label>
                   Peso en orden de marcha + piloto (kg){" "}
@@ -371,7 +369,7 @@ export default function NewFicha() {
             </div>
 
             {!esCatalogo && form.cajaCambios === "Automática" && (
-              <div style={ROW}>
+              <div className="ftr-row">
                 <div className="field">
                   <label>
                     Tipo de automática{" "}

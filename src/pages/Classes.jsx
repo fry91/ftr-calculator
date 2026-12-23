@@ -61,13 +61,13 @@ export default function Classes() {
           {CLASSES.map((c, i) => (
             <div
               key={c.clase}
+              className="ftr-class-row"
               style={{
-                display: 'flex',
                 borderBottom: i < CLASSES.length - 1 ? '1px solid var(--line)' : 'none',
               }}
             >
-              <div style={{
-                width: 150, flexShrink: 0, background: c.color, color: '#fff',
+              <div className="ftr-class-row-label" style={{
+                background: c.color, color: '#fff',
                 padding: '24px 20px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 4,
               }}>
                 <div style={{ fontSize: 22, fontWeight: 800 }}>Clase {c.clase}</div>

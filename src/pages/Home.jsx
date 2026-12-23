@@ -17,14 +17,14 @@ export default function Home() {
       <Nav />
 
       <section style={{
-        maxWidth: 760, margin: '0 auto', padding: '96px 32px 72px', textAlign: 'center',
+        maxWidth: 760, margin: '0 auto', padding: '72px 20px 56px', textAlign: 'center',
         display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24,
       }}>
         <span className="chip" style={{ background: '#FCEAE0', color: '#B8420A' }}>PoC · Campeonato de velocidad</span>
-        <h1 style={{ margin: 0, fontSize: 52, lineHeight: 1.08, fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--ink)' }}>
+        <h1 style={{ margin: 0, fontSize: 'clamp(30px, 6vw, 52px)', lineHeight: 1.1, fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--ink)' }}>
           Clasifica tu coche por rendimiento real, no solo por cilindrada.
         </h1>
-        <p style={{ margin: 0, fontSize: 18, lineHeight: 1.6, color: 'var(--muted)', maxWidth: 620 }}>
+        <p style={{ margin: 0, fontSize: 'clamp(15px, 2.4vw, 18px)', lineHeight: 1.6, color: 'var(--muted)', maxWidth: 620 }}>
           Clasificar un coche solo por su cilindrada ya no es suficiente: deja la puerta abierta a quien
           juega con el peso, la preparación o el propio motor para colarse en una clase que no le
           corresponde. El FTR nace con una única motivación — agrupar a cada coche con los rivales a los
@@ -36,9 +36,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section style={{ maxWidth: 1180, margin: '0 auto', padding: '40px 32px 88px' }}>
+      <section style={{ maxWidth: 1180, margin: '0 auto', padding: '40px 20px 72px' }}>
         <h2 style={{ fontSize: 28, fontWeight: 700, margin: '0 0 36px', textAlign: 'center', color: 'var(--ink)' }}>Cómo funciona</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0,1fr))', gap: 24 }}>
+        <div className="ftr-steps-grid">
           {STEPS.map((s) => (
             <div key={s.n} className="card" style={{ padding: 28 }}>
               <div className="mono" style={{ color: 'var(--accent)', fontWeight: 700, fontSize: 14, marginBottom: 14 }}>{s.n}</div>
@@ -49,13 +49,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="clases" style={{ background: 'var(--navy)', padding: '80px 32px' }}>
+      <section id="clases" style={{ background: 'var(--navy)', padding: '64px 20px' }}>
         <div style={{ maxWidth: 1180, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
             <h2 style={{ fontSize: 28, fontWeight: 700, margin: '0 0 10px', color: '#fff' }}>Un índice, seis clases</h2>
             <p style={{ margin: 0, color: '#A9B0C3', fontSize: 15 }}>De mayor a menor rendimiento, independientemente del tipo de motor</p>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, minmax(0,1fr))', gap: 12 }}>
+          <div className="ftr-mini-classes">
             {CLASSES.map((c) => (
               <div key={c.clase}>
                 <div style={{ height: 10, borderRadius: 999, background: c.color }} />
@@ -74,7 +74,7 @@ export default function Home() {
 
       <footer style={{ borderTop: '1px solid var(--line)' }}>
         <div style={{
-          maxWidth: 1180, margin: '0 auto', padding: '40px 32px', display: 'flex',
+          maxWidth: 1180, margin: '0 auto', padding: '32px 20px', display: 'flex',
           justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, color: 'var(--muted)', fontSize: 13,
         }}>
           <span style={{ maxWidth: 520 }}>FTR — prueba de concepto sin backend. Los datos de tu ficha se guardan solo en este navegador.</span>

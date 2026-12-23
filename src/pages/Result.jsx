@@ -73,7 +73,7 @@ export default function Result() {
               {ficha.fuentePotencia === 'catalogo' ? 'Modelo de competición, conforme a la copa (BoP)' : 'Derivado de calle / libremente modificado'}{ficha.fuentePotencia === 'catalogo' ? ` · ${potenciaLabel(ficha)}` : ''} · {ficha.pesoEfectivo ?? ficha.peso} kg · {cajaLabel(ficha)}
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0,1fr))', gap: 28, marginBottom: 32 }}>
+            <div className="ftr-fields-grid" style={{ marginBottom: 32 }}>
               {ficha.fuentePotencia === 'catalogo' && (
                 <Field label="Potencia (reglamento copa)" value={potenciaLabel(ficha)} />
               )}
