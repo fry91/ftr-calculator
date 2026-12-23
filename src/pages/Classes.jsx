@@ -53,7 +53,10 @@ export default function Classes() {
           <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 15, lineHeight: 1.6 }}>
             De mayor a menor rendimiento (FTR más alto = más rápido), independientemente del tipo de motor.
             Los coches de cada fila son ejemplos reales, calculados con la versión vigente — no una
-            lista cerrada ni definitiva. Pulsa uno para abrirlo como ficha nueva con sus datos.
+            lista cerrada ni definitiva.
+          </p>
+          <p style={{ margin: '10px 0 0', color: 'var(--accent)', fontSize: 15, fontWeight: 700, lineHeight: 1.6 }}>
+            Pulsa cualquier coche para abrirlo como ficha y jugar con sus números →
           </p>
         </div>
 
@@ -88,6 +91,7 @@ export default function Classes() {
                   >
                     {car.fabricante} {car.modelo}
                     <span className="mono" style={{ color: 'var(--muted)', fontWeight: 600, marginLeft: 8 }}>{formatFtr(car.ftr)}</span>
+                    <span className="chip-link-arrow" aria-hidden="true">→</span>
                   </Link>
                 ))}
               </div>

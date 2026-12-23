@@ -32,7 +32,7 @@ export default function Home() {
         </p>
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', justifyContent: 'center', marginTop: 8 }}>
           <Link to="/nueva-ficha" className="btn btn-primary">Crear mi ficha FTR</Link>
-          <Link to="/clases" className="btn btn-secondary">Ver las 6 clases</Link>
+          <Link to="/clases" className="btn btn-secondary">Ver ejemplos</Link>
         </div>
       </section>
 

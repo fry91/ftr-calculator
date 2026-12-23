@@ -139,9 +139,27 @@ select:disabled, input:disabled {
   cursor: not-allowed;
 }
 
-.chip-link { cursor: pointer; transition: border-color .12s, box-shadow .12s; }
-.chip-link:hover { border-color: var(--ink) !important; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.chip-link { cursor: pointer; transition: border-color .12s, box-shadow .12s, background-color .12s; }
+.chip-link:hover {
+  border-color: var(--accent) !important;
+  background: #FFF4EC !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
 .chip-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.chip-link-arrow {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity .12s, transform .12s;
+}
+.chip-link:hover .chip-link-arrow,
+.chip-link:focus-visible .chip-link-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
 
 .field { display: flex; flex-direction: column; gap: 0; }
 
