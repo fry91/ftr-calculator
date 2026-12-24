@@ -269,7 +269,7 @@ export default function NewFicha() {
                     <div className="field">
                       <label>
                         ¿Lleva aquacooler?{" "}
-                        <HelpIcon text="Sistema que pulveriza agua a la salida del intercooler para enfriar el aire que entra por la admisión. Penalización pendiente de definir por la organización." />
+                        <HelpIcon text="Sistema que pulveriza agua a la salida del intercooler para enfriar el aire que entra por la admisión. El comisario técnico podrá comprobarlo." />
                       </label>
                       <select value={form.aquacooler} onChange={set("aquacooler")}>
                         <option value="No">No</option>
@@ -279,7 +279,7 @@ export default function NewFicha() {
                     <div className="field">
                       <label>
                         ¿Turbo modificado?{" "}
-                        <HelpIcon text="Aunque conserve la referencia original de serie, el turbo puede estar hibridado (turbina, compresor u otros internos distintos) para rendir más. El comisario técnico podrá comprobarlo. Penalización pendiente de definir por la organización." />
+                        <HelpIcon text="Aunque conserve la referencia original de serie, el turbo puede estar hibridado (turbina, compresor u otros internos distintos) para rendir más. El comisario técnico podrá comprobarlo." />
                       </label>
                       <select value={form.turboModificado} onChange={set("turboModificado")}>
                         <option value="No">No</option>
@@ -294,7 +294,7 @@ export default function NewFicha() {
                     <div className="field">
                       <label>
                         ¿Admisión modificada?{" "}
-                        <HelpIcon text="Indica si lleva mariposa, guillotina u otro sistema que aumente el flujo de admisión respecto al de serie (incrementa bastante el rendimiento en atmosféricos). El comisario técnico podrá comprobarlo. Penalización pendiente de definir por la organización." />
+                        <HelpIcon text="Indica si lleva mariposa, guillotina u otro sistema que aumente el flujo de admisión respecto al de serie. El comisario técnico podrá comprobarlo." />
                       </label>
                       <select value={form.admisionModificada} onChange={set("admisionModificada")}>
                         <option value="No">No</option>
@@ -355,7 +355,7 @@ export default function NewFicha() {
                   <div className="field">
                     <label>
                       ¿Electrónica original?{" "}
-                      <HelpIcon text="Indica si la centralita/ECU y el mapeo del motor son los de fábrica, o si lleva una reprogramación o una centralita distinta (independientemente del motor o del turbo). El comisario técnico podrá comprobarlo. De momento no penaliza: pendiente de definir por la organización." />
+                      <HelpIcon text="Indica si la centralita/ECU y el mapeo del motor son los de fábrica, o si lleva una reprogramación o una centralita distinta (independientemente del motor o del turbo). El comisario técnico podrá comprobarlo." />
                     </label>
                     <select value={form.electronicaOriginal} onChange={set("electronicaOriginal")}>
                       <option value="Si">Sí</option>
@@ -420,7 +420,7 @@ export default function NewFicha() {
                 <div className="field">
                   <label>
                     ¿Diferencial autoblocante?{" "}
-                    <HelpIcon text="Autoblocante o LSD, de cualquier tipo. Mejora la tracción en salida de curva. El comisario técnico podrá comprobarlo. De momento no penaliza: pendiente de definir por la organización." />
+                    <HelpIcon text="Autoblocante o LSD, de cualquier tipo. El comisario técnico podrá comprobarlo." />
                   </label>
                   <select value={form.autoblocante} onChange={set("autoblocante")}>
                     <option value="No">No</option>
