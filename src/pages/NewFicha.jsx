@@ -408,7 +408,7 @@ export default function NewFicha() {
           </div>
 
           <div
-            className="card"
+            className="card ftr-preview-panel"
             style={{
               flex: "1 1 320px",
               minWidth: 280,

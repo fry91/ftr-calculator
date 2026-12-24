@@ -259,3 +259,12 @@ table.ftr-table { width: 100%; border-collapse: collapse; }
 @media (max-width: 420px) {
   .ftr-steps-grid, .ftr-mini-classes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Vista previa del formulario: fija en la columna derecha mientras se hace scroll,
+   solo en pantallas lo bastante anchas como para que vaya al lado del formulario. */
+@media (min-width: 900px) {
+  .ftr-preview-panel {
+    position: sticky;
+    top: 24px;
+  }
+}
