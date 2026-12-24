@@ -335,6 +335,20 @@ export default function NewFicha() {
                 <div className="ftr-row">
                   <div className="field">
                     <label>
+                      Posición del motor{" "}
+                      <HelpIcon text="Ubicación del motor en el chasis. El comisario técnico podrá comprobarlo." />
+                    </label>
+                    <select value={form.posicionMotor} onChange={set("posicionMotor")}>
+                      <option value="Delantero">Delantero</option>
+                      <option value="Central">Central</option>
+                      <option value="Trasero">Trasero</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="ftr-row">
+                  <div className="field">
+                    <label>
                       Motor de origen de fábrica{" "}
                       <HelpIcon text="Indica si el vehículo monta el motor homologado de fábrica para ese modelo. El comisario técnico podrá comprobarlo." />
                     </label>

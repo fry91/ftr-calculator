@@ -86,6 +86,7 @@ export default function Result() {
                   {ficha.admision === 'Turbo' && <Field label="Combustible" value={ficha.combustible} />}
                   {ficha.diametro && ficha.admision !== 'NA' && <Field label="Inductor turbo" value={`${ficha.diametro} mm`} />}
                   <Field label="Cilindros / válvulas" value={`${ficha.cilindros} cil. · ${ficha.valvulas} v/cil.`} />
+                  <Field label="Posición del motor" value={ficha.posicionMotor} />
                   <Field label="Motor de origen" value={ficha.motorOriginal === 'No' ? 'No' : 'Sí'} />
                   <Field label="Electrónica original" value={ficha.electronicaOriginal === 'No' ? 'No' : 'Sí'} />
                   {ficha.admision === 'Turbo' && (

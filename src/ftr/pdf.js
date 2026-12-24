@@ -56,6 +56,7 @@ function buildSections(ficha) {
     }
     motorRows.push(['Número de cilindros', String(ficha.cilindros)]);
     motorRows.push(['Válvulas por cilindro', String(ficha.valvulas)]);
+    motorRows.push(['Posición del motor', ficha.posicionMotor]);
     motorRows.push(['Motor de origen de fábrica', ficha.motorOriginal === 'No' ? 'No' : 'Sí']);
     motorRows.push(['Electrónica original', ficha.electronicaOriginal === 'No' ? 'No' : 'Sí']);
     if (ficha.admision === 'Turbo') {

@@ -127,6 +127,14 @@ export function factorElectronica(electronicaOriginal) {
   return electronicaOriginal === 'No' ? FACTOR_ELECTRONICA_MODIFICADA : 1;
 }
 
+// Posición del motor (Delantero/Central/Trasero): afecta al reparto de peso y a
+// la tracción, no a la potencia en sí. Pendiente de definir si se trata aparte.
+export const FACTOR_POSICION_MOTOR = { Delantero: 1, Central: 1, Trasero: 1 };
+
+export function factorPosicionMotor(posicionMotor) {
+  return FACTOR_POSICION_MOTOR[posicionMotor] ?? 1;
+}
+
 // Devuelve { potenciaCV, ajuste, motorOriginal, motorOriginalNota } (ajuste = { factor, motivo } o null) o { error }.
 // motorOriginal es el efectivo: 'No' si la cilindrada no es la de origen del modelo aunque el usuario diga 'Sí'.
 export function estimarPotencia(ficha) {
@@ -145,6 +153,7 @@ export function estimarPotencia(ficha) {
     * factorAdmisionModificada(ficha.admision, ficha.admisionModificada)
     * factorAutoblocante(ficha.autoblocante)
     * factorElectronica(ficha.electronicaOriginal)
+    * factorPosicionMotor(ficha.posicionMotor)
     * (ajuste?.factor ?? 1);
   return { potenciaCV, ajuste, motorOriginal: mo.motorOriginal, motorOriginalNota: mo.nota };
 }

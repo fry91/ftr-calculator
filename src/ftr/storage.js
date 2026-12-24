@@ -19,6 +19,7 @@ export function defaultFichaInput() {
     valvulas: '4',
     motorOriginal: 'Si',
     electronicaOriginal: 'Si', // Centralita/ECU y mapeo de fábrica, o reprogramada/sustituida.
+    posicionMotor: 'Delantero', // Delantero | Central | Trasero.
     aquacooler: 'No', // Solo turbo: pulverización de agua para enfriar el aire de admisión.
     turboModificado: 'No', // Solo turbo: turbo hibridado o modificado aunque sea la referencia de serie.
     admisionModificada: 'No', // Solo atmosférico: mariposa/guillotina u otro sistema que aumente el flujo de admisión.
