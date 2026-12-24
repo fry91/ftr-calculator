@@ -18,6 +18,11 @@ export function defaultFichaInput() {
     cilindros: '4',
     valvulas: '4',
     motorOriginal: 'Si',
+    electronicaOriginal: 'Si', // Centralita/ECU y mapeo de fábrica, o reprogramada/sustituida.
+    aquacooler: 'No', // Solo turbo: pulverización de agua para enfriar el aire de admisión.
+    turboModificado: 'No', // Solo turbo: turbo hibridado o modificado aunque sea la referencia de serie.
+    admisionModificada: 'No', // Solo atmosférico: mariposa/guillotina u otro sistema que aumente el flujo de admisión.
+    autoblocante: 'No', // Diferencial autoblocante/LSD, de cualquier tipo de admisión.
     peso: '',
     cajaCambios: 'Manual',
     tipoCajaAutomatica: 'Doble embrague',

@@ -80,6 +80,53 @@ export function factorMotor(motorOriginal, admision) {
   return admision === 'NA' ? 1.05 : 1.15;
 }
 
+// --- Factores pendientes de calibrar (de momento neutros, factor 1: no penalizan) ---
+// Para activar cada penalización basta con cambiar la constante correspondiente.
+
+// Aquacooler: pulveriza agua a la salida del intercooler para bajar la temperatura
+// del aire de admisión en motores turbo. Pendiente de definir cuánto rendimiento
+// extra permite (y por tanto cuánto debe penalizar).
+export const FACTOR_AQUACOOLER = 1.0;
+
+export function factorAquacooler(admision, aquacooler) {
+  return admision === 'Turbo' && aquacooler === 'Si' ? FACTOR_AQUACOOLER : 1;
+}
+
+// Turbo modificado/hibridado: aunque conserve la referencia original de serie,
+// puede llevar internos distintos (turbina, compresor) para rendir más de lo que
+// esa referencia indica. Pendiente de definir la penalización.
+export const FACTOR_TURBO_MODIFICADO = 1.0;
+
+export function factorTurboModificado(admision, turboModificado) {
+  return admision === 'Turbo' && turboModificado === 'Si' ? FACTOR_TURBO_MODIFICADO : 1;
+}
+
+// Admisión modificada en atmosféricos: mariposa/guillotina u otro sistema que
+// aumente el flujo de admisión respecto al de serie. Pendiente de definir la
+// penalización (nombre técnico exacto del sistema también pendiente de confirmar).
+export const FACTOR_ADMISION_MODIFICADA = 1.0;
+
+export function factorAdmisionModificada(admision, admisionModificada) {
+  return admision === 'NA' && admisionModificada === 'Si' ? FACTOR_ADMISION_MODIFICADA : 1;
+}
+
+// Diferencial autoblocante/LSD: mejora la tracción en salida de curva
+// independientemente del tipo de admisión. Pendiente de definir la penalización.
+export const FACTOR_AUTOBLOCANTE = 1.0;
+
+export function factorAutoblocante(autoblocante) {
+  return autoblocante === 'Si' ? FACTOR_AUTOBLOCANTE : 1;
+}
+
+// Centralita/ECU reprogramada o sustituida por una distinta de la original de
+// fábrica (independientemente del motor o del turbo en sí). Pendiente de
+// definir la penalización.
+export const FACTOR_ELECTRONICA_MODIFICADA = 1.0;
+
+export function factorElectronica(electronicaOriginal) {
+  return electronicaOriginal === 'No' ? FACTOR_ELECTRONICA_MODIFICADA : 1;
+}
+
 // Devuelve { potenciaCV, ajuste, motorOriginal, motorOriginalNota } (ajuste = { factor, motivo } o null) o { error }.
 // motorOriginal es el efectivo: 'No' si la cilindrada no es la de origen del modelo aunque el usuario diga 'Sí'.
 export function estimarPotencia(ficha) {
@@ -92,6 +139,12 @@ export function estimarPotencia(ficha) {
   const mo = motorOriginalEfectivo(ficha);
   const potenciaCV = (cc / 1000) * cvPorLitro(ficha.valvulas) * factorCilindros(ficha.cilindros)
     * multiplicadorAdmision(ficha) * margenPreparacion(ficha.admision)
-    * factorMotor(mo.motorOriginal, ficha.admision) * (ajuste?.factor ?? 1);
+    * factorMotor(mo.motorOriginal, ficha.admision)
+    * factorAquacooler(ficha.admision, ficha.aquacooler)
+    * factorTurboModificado(ficha.admision, ficha.turboModificado)
+    * factorAdmisionModificada(ficha.admision, ficha.admisionModificada)
+    * factorAutoblocante(ficha.autoblocante)
+    * factorElectronica(ficha.electronicaOriginal)
+    * (ajuste?.factor ?? 1);
   return { potenciaCV, ajuste, motorOriginal: mo.motorOriginal, motorOriginalNota: mo.nota };
 }

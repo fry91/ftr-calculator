@@ -116,43 +116,154 @@
       "fuente": "Autopista.es (llega la Copa Coupé de Hyundai) y ficha aportada por el proyecto: V6 2.7 (2657 cc) atmosférico preparado por Meycom, 200 CV (167 CV de serie), electrónica precintada, 1120 kg el coche (sin piloto), caja manual de 6 velocidades."
     },
     {
-      "id": "mini-challenge-copa",
+      "id": "mini-cooper-r50-challenge",
       "fabricante": "Mini",
-      "modelo": "Challenge Copa",
+      "modelo": "Cooper R50 Challenge",
+      "cajaCambios": "Manual",
+      "potenciaCV": 132,
+      "pesoMinimoKg": 1125,
+      "tipoLimitacion": "copa",
+      "fuente": "MINI CHALLENGE Trophy Sporting & Technical Regulations 2023, art. 5.14.1 (Cooper Class): evolución 'Cooper Trophy' de 130 bhp (≈132 CV), atmosférico, caja manual de 6 velocidades, neumáticos slick. Mínimo reglamentario 1110 kg CON piloto; se reconstruye el peso sin piloto (-75 kg, 1035 kg) y se le suman los 90 kg de piloto de esta ficha (1125 kg) — https://www.minichallenge.co.uk/downloads/2023/2023%20The%20MINI%20CHALLENGE%20Trophy%20Regulations%20-%20FINAL%20V1%20-%20Changes%20Highlighted%20In%20Red.pdf"
+    },
+    {
+      "id": "mini-cooper-s-r53-challenge",
+      "fabricante": "Mini",
+      "modelo": "Cooper S R53 Challenge",
+      "cajaCambios": "Manual",
+      "potenciaCV": 210,
+      "pesoMinimoKg": 1195,
+      "tipoLimitacion": "copa",
+      "fuente": "MINI Challenge 2005 (BMW Motorsport, final mundial MINI United 2005): 1.6 con compresor volumétrico, kit JCW, caja manual de 6 velocidades. BMW publicó 1180 kg CON piloto; se reconstruye sin piloto (-75 kg, 1105 kg) y se le suman los 90 kg de piloto de esta ficha (1195 kg). Reglamento técnico íntegro no localizado — https://www.press.bmwgroup.com/deutschland/article/detail/T0001431DE/mini-challenge-2005?language=de"
+    },
+    {
+      "id": "mini-jcw-challenge-r56",
+      "fabricante": "Mini",
+      "modelo": "John Cooper Works R56 Challenge",
       "cajaCambios": "Manual",
       "potenciaCV": 211,
-      "pesoMinimoKg": null,
+      "pesoMinimoKg": 1180,
       "tipoLimitacion": "copa",
-      "fuente": "https://www.autofacil.es/mini-challenge-2009/"
+      "fuente": "Reglamento Técnico MINI Challenge España 2010, art. 5 (copa española 2009-2011; debut internacional 2008): motor 1.6 turbo, 211 CV en especificación española, caja manual de 6 velocidades, autoblocante. Mínimo reglamentario 1090 kg SIN piloto, equipamiento ni gasolina; se le suman los 90 kg de piloto de esta ficha (1180 kg) — https://es.scribd.com/doc/32729051/to-Tecnico-Mini-Challenge-2010-Aprobado"
     },
     {
-      "id": "mini-copa-racer",
+      "id": "mini-cooper-f56-racer",
       "fabricante": "Mini",
-      "modelo": "Copa Racer",
+      "modelo": "Cooper F56 Copa Racer",
       "cajaCambios": "Manual",
       "potenciaCV": 180,
-      "pesoMinimoKg": null,
-      "tipoLimitacion": "copa"
+      "pesoMinimoKg": 1150,
+      "tipoLimitacion": "copa",
+      "fuente": "Reglamento Técnico Copa Racer 2024, art. 3.1, y Manual Técnico MINI Copa Racer Turismo 2024 (desarrollada por Lurauto, estrenada como Copa Cooper en 2021, rebautizada Copa Racer en 2022): motor B38 1.5 turbo tricilíndrico, caja manual de 6 velocidades, diferencial abierto de serie, suspensión Öhlins. Potencia publicada ≈180 CV, aunque los manuales 2024/2025 son internamente contradictorios (resumen 100 kW/136 CV vs. tabla motor ≈136 kW/185 CV) — pendiente de aclarar con la organización. Mínimo reglamentario 1060 kg SIN piloto ni equipamiento; se le suman los 90 kg de piloto de esta ficha (1150 kg) — https://www.rfeda.es/docs/pdf/reglamentos/35_copa_racer/00.1%20Copa%20RACER%202024%20Reglamento%20Tecnico.%2015-12-2023%20-APROBADO.pdf"
     },
     {
-      "id": "peugeot-207-copa",
+      "id": "mini-cooper-f56-racer-lsd-2025",
+      "fabricante": "Mini",
+      "modelo": "Cooper F56 Copa Racer LSD (2025)",
+      "cajaCambios": "Manual",
+      "potenciaCV": 180,
+      "pesoMinimoKg": 1150,
+      "tipoLimitacion": "copa",
+      "fuente": "Reglamento Técnico Copa Racer Confortauto 2025, arts. 3.1 y 6.3: misma base B38 1.5 turbo y caja manual de 6 velocidades que la Copa Racer, con el diferencial autoblocante opcional Quaife QDF38Z autorizado por reglamento (aplicable solo con el LSD instalado). Misma potencia publicada ≈180 CV, con la misma contradicción entre manuales ya señalada en la variante sin LSD. Mínimo reglamentario 1060 kg SIN piloto ni equipamiento (la autorización del LSD no fija otro mínimo); se le suman los 90 kg de piloto de esta ficha (1150 kg) — https://www.rfeda.es/docs/2025/reglamentos/35_COPA_RACER/00.1%20Copa%20RACER%20Confortauto%202025%20Reglamento%20Tecnico%2013.02.2025.pdf"
+    },
+    {
+      "id": "mini-jcw-f56-challenge-lite",
+      "fabricante": "Mini",
+      "modelo": "John Cooper Works F56 Challenge Lite",
+      "cajaCambios": "Manual",
+      "potenciaCV": 231,
+      "pesoMinimoKg": 1240,
+      "tipoLimitacion": "copa",
+      "fuente": "MINI Challenge Italia 2024 — Regolamento Tecnico MINI John Cooper Works Lite, art. 1.6.2 (Promodrive/ACI Sport, preparación sobre el F56 JCW de calle de 231 CV): electrónica de origen, caja manual de 6 velocidades, autoblocante mecánico. Mínimo reglamentario 1150 kg SIN piloto ni equipamiento (pesaje en condiciones de final de carrera); se le suman los 90 kg de piloto de esta ficha (1240 kg) — https://www.promodrive.it/car/wp-content/uploads/2024/05/RegolamentoTecnicoLite2024.pdf"
+    },
+    {
+      "id": "mini-jcw-f56-challenge-pro",
+      "fabricante": "Mini",
+      "modelo": "John Cooper Works F56 Challenge Pro",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 265,
+      "pesoMinimoKg": 1200,
+      "tipoLimitacion": "copa",
+      "fuente": "MINI Challenge Italia 2021 — Regolamento Sportivo e Tecnico, categoría Pro (Promodrive/ACI Sport, debut 2016): 265 CV con electrónica Bosch Motorsport, caja secuencial de 6 velocidades, autoblocante. Peso SIN piloto no fijado por un texto técnico íntegro localizado: Auto Tecnica (2017) publicó 1110 kg en configuración de carrera; se le suman los 90 kg de piloto de esta ficha (1200 kg) como provisional por comparación con la Lite — https://www.press.bmwgroup.com/italy/article/detail/T0257799IT/mini-challenge-2016?language=it"
+    },
+    {
+      "id": "mini-jcw-f56-challenge-evo",
+      "fabricante": "Mini",
+      "modelo": "John Cooper Works F56 Challenge EVO",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 306,
+      "pesoMinimoKg": 1200,
+      "tipoLimitacion": "copa",
+      "fuente": "MINI Challenge Italia 2022 — Regolamento Sportivo e Tecnico, categoría EVO (presentada en 2021 para la temporada 2022): motor 2.0 turbo de 306 CV (cifra de fabricante, fiable), ECU Life Racing, caja secuencial de 6 velocidades, autoblocante evolucionado, embrague bidisco. ADVERTENCIA: el peso no tiene fuente de fabricante ni de reglamento — se hereda provisionalmente el de la Pro (1200 kg con los 90 kg de piloto de esta ficha) a falta de un dato real; sustituir en cuanto se localice el reglamento técnico EVO 2025 citado por Promodrive — https://www.press.bmwgroup.com/italy/article/detail/T0348972IT/mini-john-cooper-works-challenge-evo?language=it"
+    },
+    {
+      "id": "peugeot-207-lw-cup-2007",
       "fabricante": "Peugeot",
-      "modelo": "207 Copa",
+      "modelo": "207 LW Copa 2007-2008",
       "cajaCambios": "Manual",
       "potenciaCV": 175,
-      "pesoMinimoKg": null,
+      "pesoMinimoKg": 1100,
       "tipoLimitacion": "copa",
-      "fuente": "https://autocity.com/autos/peugeot/207/peugeot-207-lw"
+      "fuente": "Rencontres Peugeot Sport 2008 (ficha técnica del 207 LW, motor EP6DTS 175 CV/240 Nm) — https://fr.readkong.com/page/rencontres-peugeot-sport-2008-4372100"
     },
     {
-      "id": "peugeot-rcz-copa",
+      "id": "peugeot-207-thp-copa-2009",
       "fabricante": "Peugeot",
-      "modelo": "RCZ Copa",
+      "modelo": "207 THP Copa España 2009",
+      "cajaCambios": "Manual",
+      "potenciaCV": 175,
+      "pesoMinimoKg": 1080,
+      "tipoLimitacion": "copa",
+      "fuente": "Reglamento Técnico Copa Peugeot 207 THP España 2009, ed. 01 (03/12/2008), Peugeot Sport España — https://www.todomecanica.com/component/k2/download/4829_5f7a7f7a6ae39758ff6c22b497cb945a.html"
+    },
+    {
+      "id": "peugeot-207-thp-copa-evo-2010",
+      "fabricante": "Peugeot",
+      "modelo": "207 THP Copa España Evo 2010-2011",
+      "cajaCambios": "Manual",
+      "potenciaCV": 220,
+      "pesoMinimoKg": 1080,
+      "tipoLimitacion": "copa",
+      "fuente": "Peso mínimo de 1080 kg confirmado por el Art. 14 del Rgto. Técnico Copa Peugeot 207 THP, citado en el Reglamento General Campeonato RACE de Turismos 2018 (pág. 14, verificado con pdftotext) — https://www.jarama.org/jarama/wp-content/uploads/2018/04/rgto-general-CRT-2018.pdf. Ningún documento público da una cifra de CV para esta Evo (solo se confirma 'nueva cartografía de motor' sin número); 220 CV es por indicación directa de la organización, pendiente de una fuente documental que lo confirme por escrito. Esta es también la configuración de base que, sin tocar motor/turbo/centralita, compite bajo ese mismo Reglamento RACE 2018 (División 1, Clase 2) y bajo el Reglamento Técnico CRV 2025 de la RFEDA (Clase 3, como '207EVO Copa', verificado con pdftotext) — ninguno de los dos reglamentos autoriza modificar motor, turbo o centralita: solo intercooler, suspensión, frenos y autoblocante. Por eso no se han dado de alta como modelos de catálogo aparte."
+    },
+    {
+      "id": "peugeot-207-lw-evo-2012",
+      "fabricante": "Peugeot",
+      "modelo": "207 LW Evo 2011-2012 (FRA)",
+      "cajaCambios": "Manual",
+      "potenciaCV": 200,
+      "pesoMinimoKg": 1090,
+      "tipoLimitacion": "copa",
+      "fuente": "Notice Technique 207 LW 2012, Peugeot Sport (200 CV, 270 Nm, 1090 kg, caja manual de 5 velocidades) — https://fr.scribd.com/document/667499997/NOTICE-TECHNIQUE-2012-207-LW"
+    },
+    {
+      "id": "peugeot-rcz-racing-cup-sprint-2012",
+      "fabricante": "Peugeot",
+      "modelo": "RCZ Racing Cup Sprint 2012",
       "cajaCambios": "Secuencial",
       "potenciaCV": 250,
-      "pesoMinimoKg": null,
+      "pesoMinimoKg": 1150,
       "tipoLimitacion": "copa",
-      "fuente": "https://www.sro-motorsports.com/images/TCFrance_Presentation201120_LD.pdf"
+      "fuente": "Motor EP6CDTM 250 CV/290 Nm, caja secuencial SADEV ST82-14 de 6 velocidades, autoblocante mecánico de serie. Manual técnico: 1070 kg en vacío, 1150 kg 'en condiciones de carrera' (no se confirma si ya incluye al piloto; se usa esta cifra, la más alta, por precaución). Versión original de la copa monomarca francesa e italiana 2012-2016, TC France y Trofeo RCZ Racing Cup Italia — https://www.motorlegend.com (ficha técnica), https://www.media.stellantis.com"
+    },
+    {
+      "id": "peugeot-rcz-racing-cup-endurance-2012",
+      "fabricante": "Peugeot",
+      "modelo": "RCZ Racing Cup Endurance 2012",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 260,
+      "pesoMinimoKg": 1080,
+      "tipoLimitacion": "copa",
+      "fuente": "Kit oficial 'Endurance Racing Kit' de Peugeot Sport: 260 CV/290 Nm, turbo con brida intercambiable de 38 mm, electrónica específica, suspensión Öhlins de 3 vías, depósito de 100 L, caja secuencial SADEV. Usado en el VLN alemán, las 24 Horas de Nürburgring y el CER español desde 2012 — https://www.media.stellantis.com/de-de/peugeot/press/peugeot-rcz-racing-cup-endurance-racing-kit-ab-sofort-bestellbar"
+    },
+    {
+      "id": "peugeot-rcz-racing-cup-evo-2013",
+      "fabricante": "Peugeot",
+      "modelo": "RCZ Racing Cup Evo 2013-2016",
+      "cajaCambios": "Secuencial",
+      "potenciaCV": 260,
+      "pesoMinimoKg": 1070,
+      "tipoLimitacion": "copa",
+      "fuente": "Evolución oficial 2013 (nuevo frontal, cartografía de 260 CV) que se mantiene sin cambio de potencia hasta la última Evo 2015-2016 (nuevo intercooler ref. 9805115880 obligatorio en 2016, electrónica revisada para mayor constancia, sin incremento de CV confirmado): no se dan de alta como modelos aparte al no haber variado la cifra oficial. Una prueba italiana de 2013 documentó 1040 kg reales; el catálogo mantiene 1070 kg como referencia oficial del manual de montaje — https://fr.scribd.com/document/959071803/Notice-de-Montage-2016"
     },
     {
       "id": "renault-clio-cup-v",

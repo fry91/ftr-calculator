@@ -87,6 +87,17 @@ export default function Result() {
                   {ficha.diametro && ficha.admision !== 'NA' && <Field label="Inductor turbo" value={`${ficha.diametro} mm`} />}
                   <Field label="Cilindros / válvulas" value={`${ficha.cilindros} cil. · ${ficha.valvulas} v/cil.`} />
                   <Field label="Motor de origen" value={ficha.motorOriginal === 'No' ? 'No' : 'Sí'} />
+                  <Field label="Electrónica original" value={ficha.electronicaOriginal === 'No' ? 'No' : 'Sí'} />
+                  {ficha.admision === 'Turbo' && (
+                    <Field label="Aquacooler" value={ficha.aquacooler === 'Si' ? 'Sí' : 'No'} />
+                  )}
+                  {ficha.admision === 'Turbo' && (
+                    <Field label="Turbo modificado" value={ficha.turboModificado === 'Si' ? 'Sí' : 'No'} />
+                  )}
+                  {ficha.admision === 'NA' && (
+                    <Field label="Admisión modificada" value={ficha.admisionModificada === 'Si' ? 'Sí' : 'No'} />
+                  )}
+                  <Field label="Autoblocante" value={ficha.autoblocante === 'Si' ? 'Sí' : 'No'} />
                 </>
               )}
             </div>

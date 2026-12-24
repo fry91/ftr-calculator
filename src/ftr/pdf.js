@@ -57,6 +57,14 @@ function buildSections(ficha) {
     motorRows.push(['Número de cilindros', String(ficha.cilindros)]);
     motorRows.push(['Válvulas por cilindro', String(ficha.valvulas)]);
     motorRows.push(['Motor de origen de fábrica', ficha.motorOriginal === 'No' ? 'No' : 'Sí']);
+    motorRows.push(['Electrónica original', ficha.electronicaOriginal === 'No' ? 'No' : 'Sí']);
+    if (ficha.admision === 'Turbo') {
+      motorRows.push(['Aquacooler', ficha.aquacooler === 'Si' ? 'Sí' : 'No']);
+      motorRows.push(['Turbo modificado', ficha.turboModificado === 'Si' ? 'Sí' : 'No']);
+    }
+    if (ficha.admision === 'NA') {
+      motorRows.push(['Admisión modificada', ficha.admisionModificada === 'Si' ? 'Sí' : 'No']);
+    }
     sections.push({ title: '3. MOTOR', rows: motorRows });
   }
 
@@ -65,6 +73,7 @@ function buildSections(ficha) {
     rows: [
       ['Caja de cambios', ficha.cajaCambios],
       ...(ficha.cajaCambios === 'Automática' ? [['Tipo de automática', ficha.tipoCajaAutomatica]] : []),
+      ...(!esCatalogo ? [['Diferencial autoblocante', ficha.autoblocante === 'Si' ? 'Sí' : 'No']] : []),
     ],
   });
 
