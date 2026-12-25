@@ -6,7 +6,7 @@ import ClassGauge from "../components/ClassGauge";
 import { evaluateFicha, formatFtr, SUBTIPOS_AUTOMATICA } from "../ftr/formula";
 import { needsCombustible, needsDiametro } from "../ftr/potencia";
 import { BOP_CATALOGO, getBopEntry } from "../ftr/bop";
-import { classColor } from "../ftr/classes";
+import { classColor, claseLabel } from "../ftr/classes";
 import { createFicha, defaultFichaInput, getFicha, updateFicha } from "../ftr/storage";
 import { MAKES } from "../ftr/makes";
 import seedData from "../data/ftr-seeds.json";
@@ -522,7 +522,7 @@ export default function NewFicha() {
             {valid ? (
               <>
                 <div className="chip" style={{ background: classColor(clase), color: "#fff", alignSelf: "flex-start" }}>
-                  Clase {clase}
+                  {claseLabel(clase)}
                 </div>
                 <ClassGauge pct={pct} clase={clase} upNeeded={upNeeded} downNeeded={downNeeded} theme="dark" />
               </>

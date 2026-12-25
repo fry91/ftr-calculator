@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import Nav from '../components/Nav';
 import ClassGauge from '../components/ClassGauge';
 import { getFicha } from '../ftr/storage';
-import { classColor } from '../ftr/classes';
+import { classColor, claseLabel } from '../ftr/classes';
 import { gaugePercent, classDistances, formatFtr, ftrEntero } from '../ftr/formula';
 import { exportFichaPdf } from '../ftr/pdf';
 
@@ -64,7 +64,7 @@ export default function Result() {
                 Creada el {ficha.creada}{ficha.modificada !== ficha.creada ? ` · modificada el ${ficha.modificada}` : ''}
               </div>
             </div>
-            <div className="chip" style={{ background: classColor(ficha.clase), color: '#fff', fontSize: 14, padding: '8px 18px' }}>Clase {ficha.clase}</div>
+            <div className="chip" style={{ background: classColor(ficha.clase), color: '#fff', fontSize: 14, padding: '8px 18px' }}>{claseLabel(ficha.clase)}</div>
           </div>
 
           <div style={{ padding: 36 }}>

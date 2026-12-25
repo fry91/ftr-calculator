@@ -8,6 +8,7 @@
 // potencia se estima con los datos del motor, igual que en una ficha nueva.
 import data from '../data/ftr-seeds.json';
 import { evaluateFicha } from './formula';
+import { CLASSES } from './classes';
 
 export const SEEDS_VERSION = data.version;
 
@@ -16,9 +17,12 @@ export const SEED_CARS = data.coches.map((c) => ({
   ...evaluateFicha({ ...c, tipoModelo: c.bopId ? 'competicion' : 'calle' }),
 }));
 
+// Agrupa por clase ('clase' puede ser null si el coche queda fuera de rango,
+// por encima del tope de la Clase 1: entonces se agrupa bajo la clave 'fuera').
 export function seedsByClase() {
-  const byClase = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
-  for (const car of SEED_CARS) byClase[car.clase].push(car);
+  const byClase = { fuera: [] };
+  for (const c of CLASSES) byClase[c.clase] = [];
+  for (const car of SEED_CARS) byClase[car.clase ?? 'fuera'].push(car);
   for (const clase of Object.keys(byClase)) {
     byClase[clase].sort((a, b) => b.ftr - a.ftr); // más rápido primero
   }

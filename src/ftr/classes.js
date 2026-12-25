@@ -1,20 +1,28 @@
-// Clases del FTR v0.2.2 (ver docs/02-formula-y-ficha.md y docs/04-clases.json).
-// FTR = potencia / peso: MÁS ALTO = coche más rápido. La Clase 1 es la más rápida.
-// Seis clases. Los límites de la v0.2.1 están en docs/fuentes/ftr-formula-v2.1.txt (LIMITES);
-// en la v0.2.2 la antigua Clase 4 (120–177) se parte en 150–177 y 120–150. Se mantienen aquí a mano.
-export const CLASSES = [
-  { clase: 1, nombre: 'Clase 1', color: '#D7263D', ftrMin: 325, ftrMax: Infinity },
-  { clase: 2, nombre: 'Clase 2', color: '#E8590C', ftrMin: 225, ftrMax: 325 },
-  { clase: 3, nombre: 'Clase 3', color: '#1D9A6C', ftrMin: 177, ftrMax: 225 },
-  { clase: 4, nombre: 'Clase 4', color: '#2E86AB', ftrMin: 150, ftrMax: 177 },
-  { clase: 5, nombre: 'Clase 5', color: '#7C5CBF', ftrMin: 120, ftrMax: 150 },
-  { clase: 6, nombre: 'Clase 6', color: '#64748B', ftrMin: 0, ftrMax: 120 },
-];
+// Clases del FTR (src/data/ftr-clases.json). FTR = potencia / peso: MÁS ALTO = coche más rápido.
+// La Clase 1 es la más rápida.
+import data from '../data/ftr-clases.json';
+
+export const CLASSES = data.clases.map((c) => ({
+  ...c,
+  ftrMax: c.ftrMax ?? Infinity,
+  // Etiqueta corta para el medidor (p. ej. "Clase 5a" → "C5a").
+  corto: c.nombre.replace(/^Clase\s*/, 'C'),
+}));
+
+// La Clase 1 tiene tope real (ftrMax). Un FTR igual o superior queda FUERA DE
+// RANGO: no se asigna ninguna clase, en vez de colarse (por error) en la peor.
+export const FUERA_DE_RANGO = { clase: null, nombre: 'Fuera de rango', color: '#111827' };
 
 export function classifyFTR(ftr) {
-  return CLASSES.find((c) => ftr >= c.ftrMin && ftr < c.ftrMax) ?? CLASSES[CLASSES.length - 1];
+  return CLASSES.find((c) => ftr >= c.ftrMin && ftr < c.ftrMax) ?? FUERA_DE_RANGO;
 }
 
 export function classColor(clase) {
-  return CLASSES.find((c) => c.clase === clase)?.color ?? '#64748B';
+  if (clase == null) return FUERA_DE_RANGO.color;
+  return CLASSES.find((c) => c.clase === clase)?.color ?? FUERA_DE_RANGO.color;
+}
+
+export function claseLabel(clase) {
+  if (clase == null) return FUERA_DE_RANGO.nombre;
+  return CLASSES.find((c) => c.clase === clase)?.nombre ?? `Clase ${clase}`;
 }

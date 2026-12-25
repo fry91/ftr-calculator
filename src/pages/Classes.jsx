@@ -48,8 +48,8 @@ export default function Classes() {
       <Nav />
       <div className="container">
         <div style={{ marginBottom: 36, maxWidth: 720 }}>
-          <div style={{ color: 'var(--muted)', fontSize: 14, fontWeight: 600, marginBottom: 6 }}>Un índice, seis clases</div>
-          <h1 style={{ margin: 0, fontSize: 32, fontWeight: 800, color: 'var(--ink)' }}>Las 6 clases FTR</h1>
+          <div style={{ color: 'var(--muted)', fontSize: 14, fontWeight: 600, marginBottom: 6 }}>Un índice, {CLASSES.length} clases</div>
+          <h1 style={{ margin: 0, fontSize: 32, fontWeight: 800, color: 'var(--ink)' }}>Las {CLASSES.length} clases FTR</h1>
           <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 15, lineHeight: 1.6 }}>
             De mayor a menor rendimiento (FTR más alto = más rápido), independientemente del tipo de motor.
             Los coches de cada fila son ejemplos reales, calculados con la versión vigente — no una
@@ -73,7 +73,7 @@ export default function Classes() {
                 background: c.color, color: '#fff',
                 padding: '24px 20px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 4,
               }}>
-                <div style={{ fontSize: 22, fontWeight: 800 }}>Clase {c.clase}</div>
+                <div style={{ fontSize: 22, fontWeight: 800 }}>{c.nombre}</div>
                 <div className="mono" style={{ fontSize: 12, opacity: 0.9 }}>{rangeLabel(c)}</div>
               </div>
               <div style={{ flex: 1, padding: '20px 24px', display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>

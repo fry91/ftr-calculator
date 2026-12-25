@@ -1,5 +1,6 @@
 import { jsPDF } from 'jspdf';
 import { formatFtr, VERSION } from './formula';
+import { claseLabel } from './classes';
 
 const ADMISION_LABEL = { NA: 'Atmosférico', Turbo: 'Turbo', Compresor: 'Compresor' };
 
@@ -82,7 +83,7 @@ function buildSections(ficha) {
     title: esCatalogo ? '4. ÍNDICE Y CLASIFICACIÓN' : '5. ÍNDICE Y CLASIFICACIÓN',
     rows: [
       ['FTR calculado (más alto = más rápido)', formatFtr(ficha.ftr)],
-      ['Clase asignada', `Clase ${ficha.clase}`],
+      ['Clase asignada', claseLabel(ficha.clase)],
       ['Versión de la fórmula', `v${VERSION} (experimental)`],
     ],
   });
@@ -144,7 +145,7 @@ function newPage(doc, ficha, { first }) {
     doc.text(`FTR = ${formatFtr(ficha.ftr)}`, pageWidth - MARGIN_X, 24, { align: 'right' });
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9);
-    doc.text(`Clase ${ficha.clase}`, pageWidth - MARGIN_X, 31, { align: 'right' });
+    doc.text(claseLabel(ficha.clase), pageWidth - MARGIN_X, 31, { align: 'right' });
 
     const bannerHeight = 14;
     const bannerY = 40;
@@ -166,7 +167,7 @@ function newPage(doc, ficha, { first }) {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);
   doc.setTextColor(...DEMO_RED);
-  doc.text(`${ficha.id} · FTR ${formatFtr(ficha.ftr)} · Clase ${ficha.clase} (continuación)`, MARGIN_X, 14);
+  doc.text(`${ficha.id} · FTR ${formatFtr(ficha.ftr)} · ${claseLabel(ficha.clase)} (continuación)`, MARGIN_X, 14);
   doc.setDrawColor(...LINE);
   doc.line(MARGIN_X, 18, pageWidth - MARGIN_X, 18);
   return 26;

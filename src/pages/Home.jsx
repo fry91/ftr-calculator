@@ -7,7 +7,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 const STEPS = [
   { n: '01', title: 'Introduce los datos', body: 'Datos del motor (o el modelo de copa/BoP), peso con piloto y tipo de cambio.' },
   { n: '02', title: 'Calculamos tu FTR', body: 'El mismo criterio para todos los coches, de calle o de competición.' },
-  { n: '03', title: 'Te asignamos una clase', body: 'De la 1 a la 6, por rendimiento real, no por la etiqueta de hoy.' },
+  { n: '03', title: 'Te asignamos una clase', body: 'Entre varias clases, por rendimiento real, no por la etiqueta de hoy.' },
   { n: '04', title: 'Exporta tu ficha', body: 'PDF con ID único, fecha y FTR, lista para comisarios técnicos.' },
 ];
 
@@ -52,7 +52,7 @@ export default function Home() {
       <section id="clases" style={{ background: 'var(--navy)', padding: '64px 20px' }}>
         <div style={{ maxWidth: 1180, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
-            <h2 style={{ fontSize: 28, fontWeight: 700, margin: '0 0 10px', color: '#fff' }}>Un índice, seis clases</h2>
+            <h2 style={{ fontSize: 28, fontWeight: 700, margin: '0 0 10px', color: '#fff' }}>Un índice, {CLASSES.length} clases</h2>
             <p style={{ margin: 0, color: '#A9B0C3', fontSize: 15 }}>De mayor a menor rendimiento, independientemente del tipo de motor</p>
           </div>
           <div className="ftr-mini-classes">

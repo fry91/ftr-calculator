@@ -1,0 +1,12 @@
+{
+  "version": "0.4",
+  "nota": "Horquillas de FTR (potencia/peso) por clase. MÁS ALTO = coche más rápido; la Clase 1 es la más rápida. 'ftrMax' es exclusivo (el límite pertenece a la clase superior). La Clase 1 tiene tope real: un FTR igual o superior a su ftrMax se considera FUERA DE RANGO (probable error de ficha), no Clase 1. La antigua Clase 5 (0–120) se parte en 5a (100–120) y 5b (0–100). 'clase' es el orden (entero, de más a menos rápido); 'nombre' es la etiqueta visible y puede no ser 'Clase <clase>'. Ver docs/02-formula-y-ficha.md y docs/04-clases.json.",
+  "clases": [
+    { "clase": 1, "nombre": "Clase 1", "color": "#D7263D", "ftrMin": 225, "ftrMax": 325 },
+    { "clase": 2, "nombre": "Clase 2", "color": "#E8590C", "ftrMin": 177, "ftrMax": 225 },
+    { "clase": 3, "nombre": "Clase 3", "color": "#1D9A6C", "ftrMin": 150, "ftrMax": 177 },
+    { "clase": 4, "nombre": "Clase 4", "color": "#2E86AB", "ftrMin": 120, "ftrMax": 150 },
+    { "clase": 5, "nombre": "Clase 5", "color": "#8F6FCB", "ftrMin": 100, "ftrMax": 120 },
+    { "clase": 6, "nombre": "Clase 6", "color": "#5E4389", "ftrMin": 0, "ftrMax": 100 }
+  ]
+}

@@ -72,7 +72,13 @@ export function gaugePercent(ftr) {
 
 // Puntos de FTR (enteros) que faltan para subir a la clase más rápida (upNeeded: hay que
 // SUBIR el FTR) o para bajar a la más lenta (downNeeded: hay que BAJARLO).
+// `clase` es null cuando el FTR está fuera de rango (por encima del tope de la Clase 1):
+// no hay clase mejor a la que subir, y bajar significa entrar en la Clase 1.
 export function classDistances(ftr, clase) {
+  if (clase == null) {
+    const clase1 = CLASSES[0];
+    return { upNeeded: null, downNeeded: Math.max(1, ftr - clase1.ftrMax + 1) };
+  }
   const actual = CLASSES.find((c) => c.clase === clase);
   const mejor = CLASSES.find((c) => c.clase === clase - 1);
   // `ftr` es entero: subir = llegar al mínimo de la clase mejor; bajar = quedar
