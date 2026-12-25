@@ -294,9 +294,9 @@
     },
     {
       "fabricante": "BMW",
-      "modelo": "M3 E36 2.8",
-      "cilindrada": 2800,
-      "peso": 1540,
+      "modelo": "M3 E36 3.0",
+      "cilindrada": 2990,
+      "peso": 1550,
       "traccion": "RWD",
       "cajaCambios": "Manual",
       "admision": "NA",
@@ -308,8 +308,8 @@
       "cilindros": 6,
       "valvulas": 4,
       "origen": "csv-2026",
-      "potenciaCVReferencia": 193,
-      "potenciaEstadoReferencia": "estimacion"
+      "potenciaCVReferencia": 286,
+      "potenciaEstadoReferencia": "referencia_serie"
     },
     {
       "fabricante": "Cupra",
